@@ -1,0 +1,66 @@
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="header"><button type="button" class="close " (mousedown)="onClose()" aria-label="Close" style="position: absolute;
+        right: 19px;">
+          <span aria-hidden="true">&times; </span>
+        </button>
+        <div *ngIf="AddMode" style="  width: 90%;">
+          <h2>Add a New Project Task</h2>
+          <p>Please fill below form to add a new project task</p>
+        </div>
+        <div *ngIf="editMode" style=" width: 90%;">
+          <h2>Edit Project Task</h2>
+          <p>Please fill below form to edit data of an existing project task</p>
+        </div>
+        <br>
+        <form [formGroup]="addTaskForm" class="form-group" method="post" novalidate>
+          <div class="row mt-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label required" for="ProjectId">Project Name</label>
+              <select #gt formControlName="ProjectId" class="form-select" #mySelect [(ngModel)]="defaultProject"
+                (change)='onOptionsSelected(mySelect.value)'>
+                <option disabled selected value="0">All Projects</option>
+                <option *ngFor="let data of listTask" value="{{ data.ProjectId }}" [style.color]="data.ForeGroundColor"
+                  [style.backgroundColor]="data.BackGroundColor">
+                  {{ data.ProjectName }}
+                </option>
+              </select>
+
+            </div>
+            <div class="col-md-6">
+              <label class="form-label required" for="Name"> Task Name</label>
+              <input type="text" formControlName="Name" class="form-control" placeholder="Enter Task Name" 
+              [ngClass]="{ 'is-invalid': addTaskForm.get('Name')?.touched  && addTaskForm.get('Name')?.hasError('required') || submitted &&  addTaskForm.get('Name')?.errors ||  addTaskForm.get('Name')?.hasError('pattern')}"
+              />
+                <div class="invalid-feedback" >
+                  <div
+                      *ngIf="addTaskForm.get('Name')?.touched  && addTaskForm.get('Name')?.hasError('required') || submitted">
+                      Task Name is required
+                  </div>
+                  <div *ngIf="addTaskForm.get('Name')?.hasError('pattern') || submitted">
+                      Invalid input. Please enter only alphabetic characters.
+                  </div>
+              </div>
+              </div>
+            </div>
+          <!-- </div> -->
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <label class="form-label" for="description">Task Description</label>
+              <textarea class="form-control" formControlName="Description" placeholder="Enter Task Description">
+                      </textarea>
+            </div>
+          </div>
+          <div class="form-action d-flex justify-content-end">
+             <button type="button" (click)="resetForm()"  (mousedown)="onClose()" aria-label="Close" class="btn simple-button">Cancel </button>
+              <button type="button" *ngIf="editMode" class="btn ml-2 btn-warning"
+                (click)="onUpdateTaskForm()">Update</button>
+              <button type="button" *ngIf="AddMode" class="btn ml-2 btn-warning"
+                (click)="onsubmitForm()">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

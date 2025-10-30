@@ -1,0 +1,93 @@
+<div class="container-fluid">
+  <app-header></app-header>
+
+  <div class="info-holder py-6 border-bottom-1px">
+    <h4 class="title text-normal font-waight-normal">Projects</h4>
+    <div class="row mb-4">
+      <div>
+        <button class=" col-2 btn btn-warning pull-right" (click)="allocateProject(0)"> Allocate Employee </button>
+      </div>
+    </div>
+
+    <div class="search-holder d-flex py-3">
+      <div class="search-text-holder position-relative">
+        <input type="text" class="form-control" [(ngModel)]="searchText" (keyup)="suggestion(searchText)" placeholder="Search" />
+        <div *ngIf="searchTextBox" class="search-result-holder position-absolute">
+          <h4>
+            Recent Searches
+          </h4>
+          <ul class="sub-menu">
+            <li *ngFor="let recentvalue of recentSearchData"><span class="spinner"><i class="bi bi-clock"></i></span>
+              <span class="org-name ml-2">{{recentvalue.AccountName}}</span>
+              <span class="org-location ml-2"> {{recentvalue.ProjectName}}</span>
+            </li>
+          </ul>
+          <h4>
+            Other Suggestions
+          </h4>
+          <ul class="sub-menu">
+            <li *ngFor="let value of searchValue" (click)="selectSearch(value)"><span class="spinner"><i class="bi bi-arrow-up-right"></i></span>
+              <span class="org-name ml-2">{{value.AccountName}}</span>
+              <span class="org-location ml-2"> {{value.ProjectName}}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+  </div>
+
+  <div> 
+    <div class="row g-0">
+      <div class="col-12">
+        <div class="table-responsive wrapper position-relative">
+          <table class="table table-hover" on-mouseleave="hoveredIndex = null">
+            <thead>
+              <tr>
+                <!-- <th (click)="sort('ProjectId')" scope="col">
+                  <span class="d-inline-block">
+                    PROJECT ID </span> <i class="bi bi-arrow-down sortIcon d-inline-block sort-icon"></i> -->
+                <th (click)="sortById()" scope="col">
+                    <span class="d-inline-block">
+                      PROJECT ID </span> <i class="bi bi-arrow-down-up" style="color: #1C7369;"></i>
+                <th scope="col">ACCOUNT</th>
+                <th scope="col">PROJECT NAME</th>
+                <th scope="col">DESCRIPTION</th>
+                <th scope="col">START DATE</th>
+                <th scope="col">END DATE</th>
+                <th scope="col">Status</th>
+                <th scope="col">Employee Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <tr *ngFor="let project of rowData |filter:searchText  | paginate
+                 : {
+                    itemsPerPage: tableSize,
+                    currentPage: page,
+                    totalItems: count
+                   }; let i = index" on-mouseover="hoveredIndex=i">
+                <td>{{ project.ProjectId }}</td>
+                <td>{{ project.AccountName }}</td>
+                <td>{{ project.ProjectName }}</td>
+                <td class="wrap-word-length">{{ project.Description }}</td>
+                <td>{{ project.StartDate }}</td>
+                <td>{{ project.EndDate }}</td>
+                <td>{{ project.projectStatus }}</td>
+                <td>{{project.EmployeeCount}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-holder mt-2 d-flex">
+          <div>
+          </div>
+          <div class="ms-auto">
+            <pagination-controls previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)">
+            </pagination-controls>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

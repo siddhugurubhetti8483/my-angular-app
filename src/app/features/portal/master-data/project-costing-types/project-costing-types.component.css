@@ -1,0 +1,75 @@
+.table th:nth-child(1) {
+  position: sticky;
+  left: 0px;
+  background-color: #BBBCBC
+}
+
+.table th:nth-child(2) {
+  position: sticky;
+  left: 37px;
+  background-color: #BBBCBC
+}
+
+.table td:nth-child(1) {
+  position: sticky;
+  left: 0px;
+  background-color: #ffffff
+}
+
+.table td:nth-child(2) {
+  position: sticky;
+  left: 37px;
+  background-color: #ffffff
+}
+
+.table th:last-child {
+  position: sticky;
+  right: 0;
+  background-color: #BBBCBC
+}
+
+.table td:last-child {
+  position: sticky;
+  right: 0;
+  background-color: #ffffff
+}
+
+
+
+
+
+/*Move Code*/
+
+.filter-by {
+  position: absolute;
+  top: -15px;
+  right: -10px;
+  background: #fff;
+  padding: 0px 10px;
+  z-index: 10;
+  width: 35%;
+  box-shadow: 0 0 3px #ccc;
+  min-height: 100vh;
+}
+.filter-by .sticky-filter-top {
+  position: sticky;
+  top:48px;
+  background-color: #fff;
+  padding: 10px;
+}
+.filter-by .accordion-item {
+  border: none;
+  border-bottom: 1px solid #ccc;
+}
+.filter-by .accordion-item:last-child {
+  border-bottom: none;
+}
+.filter-by .accordion-item .accordion-button {
+  border-radius: 0;
+  background-color: #fff;
+  border: none;
+  box-shadow: none;
+}
+.filter-by .accordion-item .accordion-body {
+  background-color: #ffffff;
+}

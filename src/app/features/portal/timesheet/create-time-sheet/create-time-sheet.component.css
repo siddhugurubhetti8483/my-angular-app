@@ -1,0 +1,12 @@
+.card .header{
+    color: #444;
+    padding: 20px;
+    position: relative;width: 90%;
+    box-shadow: none;margin-top:-30px;
+}
+.cardDetailsview{box-shadow: none;
+    margin: 0px;}
+    .color-box{width:10px;height:10px;display: block;float:left;}
+    option:hover {
+        box-shadow: 0 0 10px 100px transparent inset;
+    }

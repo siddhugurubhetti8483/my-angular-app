@@ -1,0 +1,117 @@
+<div class="card cardDetailsview">
+    <div class="header">
+        <div *ngIf="isAddMode">
+            <h2>Add a New Timesheet</h2>
+            <p>Please fill below form to onboard a new TimeSheet</p>
+        </div>
+        <div *ngIf="!isAddMode">
+            <h2>Edit Timesheet</h2>
+            <p>Please fill below form to edit data of an existing TimeSheet</p>
+        </div>
+    </div>
+    <div class="body">
+        <form [formGroup]="timesheetsForm" (ngSubmit)="onSubmit()" class="form-group" method="post" novalidate>
+            <div class="row mb-4">
+                <div class="col-6">
+                    <label class="required">Project Name</label>
+                    <select [(ngModel)]="selectedOption" formControlName="ProjectName" class="form-control textbox-text"
+                        #mySelect (change)="onOptionsSelected(mySelect.value)">
+                        <option *ngFor="let project of getProject" [value]="project.ProjectId"
+                            [style.color]="project.ForeGroundColor" [style.backgroundColor]="project.BackGroundColor">
+                            {{ project.ProjectName }}
+                        </option>
+                    </select>
+                </div>
+                <div class="col-6">
+                    <label>Sprint Number</label>
+                    <input type="number" formControlName="WeekNo" class="form-control textbox-text"
+                        placeholder="Sprint Number"   min="0"  [ngClass]="{ 'is-invalid': submitted && f['WeekNo'].errors }" />
+
+                    <div *ngIf="submitted && f['WeekNo'].errors" class="invalid-feedback">
+                        <div *ngIf="f['WeekNo'].errors['maxlength']">
+                            Sprint must not exceed 20 characters
+                        </div>
+                        <div *ngIf="f['WeekNo'].errors['pattern']">
+                            Sprint must in characters
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-6">
+                    <label class="required">Task</label>
+                    <select formControlName="TaskId" class=" form-control textbox-text">
+                        <option *ngFor="let project of filteredTasks" [value]="project.TaskId">{{ project.Name }}
+                        </option>
+                    </select>
+                    <div *ngIf="submitted && f['TaskId'].errors" class="invalid-feedback">
+                        <div *ngIf="f['TaskId'].errors['required']">Task is required</div>
+                        <div *ngIf="f['TaskId'].errors['maxlength']">
+                            Task must not exceed 20 characters
+                        </div>
+                        <div *ngIf="f['TaskId'].errors['pattern']">
+                            Task must in characters
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <label class="required">Date</label>
+                    <input type="date" formControlName="StartTime" (change)="onDatechange(dateIdk.value)" #dateIdk
+                        placeholder="- Select date -" class="form-control textbox-text" required
+                        [ngClass]="{ 'is-invalid': submitted && f['StartTime'].errors }" [min]="mindate"
+                        [max]="maxDate" />
+                    <div *ngIf="submitted && f['StartTime'].errors" class="invalid-feedback">
+                        <div *ngIf="f['StartTime'].errors['required']">Date is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-4">
+                    <label class="required">Hours</label>
+                    <input type="time" formControlName="HoursWorked" class="form-control textbox-text"
+                        placeholder="Hours" [ngClass]="{ 'is-invalid': submitted && f['HoursWorked'].errors }" />
+                    <div *ngIf="submitted && f['HoursWorked'].errors" class="invalid-feedback">
+                        <div *ngIf="f['HoursWorked'].errors['required']">
+                            Hours is required
+                        </div>
+                        <!-- <div *ngIf="f['HEndTime'].errors['checkTimeRange']">End Time should be greater than Start Time
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <label class="required">Description</label>
+                    <textarea type="text" formControlName="Description" class="form-control textbox-text"
+                        placeholder="Enter Description"
+                        [ngClass]="{ 'is-invalid': submitted && f['Description'].errors }"></textarea>
+                    <div *ngIf="submitted && f['Description'].errors" class="invalid-feedback">
+                        <div *ngIf="f['Description'].errors['required']">Description is required</div>
+                        <div *ngIf="f['Description'].errors['pattern']">Description must be in characters
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-6">
+                    <label>Is Billable? </label>
+                    <label style="margin-top: 10px;margin-left: 15px;">
+                        <input type="checkbox" formControlName="IsBillable" value="true">
+                    </label>
+                </div>
+            </div>
+            <div class="form-action d-flex justify-content-end align-items-start">
+                <!-- <button type="submit"  class="btn simple-button">Cancel
+                </button> -->
+                <button type="submit" *ngIf="!isAddMode" class="btn btn-warning ml-2">
+                    Update
+                </button>
+                <button type="submit" *ngIf="isAddMode" class="btn btn-warning ml-2">
+                    Submit
+                </button>
+
+            </div>
+        </form>
+    </div>
+</div>

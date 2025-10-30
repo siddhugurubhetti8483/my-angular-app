@@ -1,0 +1,68 @@
+.legend {
+  display: inline-block;
+  margin-right: 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.color-box {
+  width: 10px;
+  height: 9px;
+  margin-right: 5px;
+  display: inline-block;
+}
+
+.label {
+  font-size: 14px;
+}
+
+.rejected {
+  color: #ff0000;
+  /* Color 1: Red */
+  /* --bs-table-accent-bg:#ff0000; */
+
+}
+
+.submitted {
+  color: #00c400;
+  /* Color 2: Green */
+}
+
+.approvedbyManger {
+  color: #0000ff;
+
+}
+
+.boxapprovedbyClient {
+  color: #adad02;
+  /* Color 4: Yellow */
+}
+
+
+.rejectedBG {
+  background-color:  #ff0000;
+  /* Color 1: Red */
+  /* --bs-table-accent-bg:#ff0000; */
+
+}
+
+.submittedBG {
+  background-color:  #00c400;
+  /* Color 2: Green */
+}
+
+.approvedbyMangerBG {
+  background-color:  #0000ff;
+
+}
+
+.boxapprovedbyClientBG {
+  background-color:  #adad02;
+  /* Color 4: Yellow */
+}
+
+.container-fluid{
+  background-color: #f2f2f2;
+}
+
+

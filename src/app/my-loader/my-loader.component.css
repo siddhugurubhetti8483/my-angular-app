@@ -1,0 +1,23 @@
+/* my-loader.component.css */
+.loading-spinner{    
+    background-color: #0000006e;
+    position: fixed;
+    width: 100%;
+    top: 0px;
+    left: 0px;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    display: grid;
+    overflow: hidden;
+}
+
+.loading-spinner img{
+    align-self: end;
+    width: 100px;
+}
+
+.loading-message{
+    text-align: center;
+    align-self: start;
+}

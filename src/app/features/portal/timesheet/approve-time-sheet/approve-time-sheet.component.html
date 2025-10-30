@@ -1,0 +1,209 @@
+<!-- <div class="container">
+    <h2>Time Sheet</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Project</th>
+          <th>Hours</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let timeSheet of timesheetsData">
+          <td>{{timeSheet.id}}</td>
+          <td>{{timeSheet.date | date}}</td>
+          <td>{{timeSheet.project}}</td>
+          <td>{{timeSheet.hours}}</td>
+          <td>{{timeSheet.status}}</td>
+          <td>
+            <div *ngIf="timeSheet.status === 'Submitted'">
+              <button (click)="approveTimeSheetByManager(timeSheet.id)">Approve by Manager</button>
+              <button (click)="approveTimeSheetByClient(timeSheet.id)">Approve by Client</button>
+              <button (click)="rejectTimeSheet(timeSheet.id)">Reject</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Submit Time Sheet</h2>
+    <form>
+      <div class="form-group">
+        <label for="date">Date:</label>
+        <input type="date" class="form-control" id="date" [(ngModel)]="newTimeSheet.date" name="date">
+      </div>
+      <div class="form-group">
+        <label for="project">Project:</label>
+        <input type="text" class="form-control" id="project" [(ngModel)]="newTimeSheet.project" name="project">
+      </div>
+      <div class="form-group">
+        <label for="hours">Hours:</label>
+        <input type="number" class="form-control" id="hours" [(ngModel)]="newTimeSheet.hours" name="hours">
+      </div>
+      <button type="button" class="btn btn-primary" (click)="submitTimeSheet()">Submit</button>
+    </form>
+
+    <h2>Generate Billing Invoice</h2>
+    <button type="button" class="btn btn-primary" (click)="generateBillingInvoice()">Generate</button>
+
+    <h2>Check Profitability</h2>
+    <button type="button" class="btn btn-primary" (click)="checkProfitability()">Check</button>
+</div> -->
+
+
+
+<div class="container-fluid">
+  <app-header></app-header>
+
+  <div class="info-holder py-6 border-bottom-1px">
+    <h4 class="title text-normal font-waight-normal">Approved Time-Sheet</h4>
+    <!-- row mb-4 -->
+    <div class="row mx-0 mb-2">
+      <div class="col-6">
+
+        <label class="form-label required" for="PracticeHead"> Timesheet Status</label>
+        <select class="form-control" (change)="TimeSheetStatusDropDown($event)" placeholder="Timesheet Status">
+          <!-- <option value="All">All</option> -->
+          <option value="0">Submitted</option>
+          <option value="1">Rejected</option>
+          <option value="2">Approved By Manager</option>
+          <option value="3">Approved By Client</option>
+        </select>
+        <!-- <select (change)="onSelectionChange($event)"> <option value="option1">Option 1</option> <option value="option2">Option 2</option> <option value="option3">Option 3</option> </select> -->
+      </div>
+      <div class="col-6">
+      <div  *ngIf="countb >= 1"  >  
+         <button type="button" *ngIf="this.dropDownId === '0'" class="  col-3 btn btn-warning pull-right  ml-2 "
+          (click)="onSubmitApprovedMang()"> Approve</button>
+          <button type="button" *ngIf="this.dropDownId === '0'" class=" col-3 btn btn-warning pull-right"
+          (click)="rejectTimeSheet()">Reject</button>
+          <button type="button" *ngIf="this.dropDownId === '2'" class=" col-3 btn btn-warning pull-right ml-2 "
+          (click)="onSubmitApprovedClient()"> Approve</button>
+        <button type="button" *ngIf="this.dropDownId === '3'" class=" col-3 btn btn-warning pull-right "
+          (click)="onGenerteInvoice()"> Generate Invoice </button>
+        <button type="button" *ngIf="this.dropDownId === '1'" class="  col-3 btn btn-warning pull-right "
+          (click)="onSubmitApprovedMang()"> Approve</button>
+    
+        <button type="button" *ngIf="this.dropDownId === '2'"   class=" col-3 btn btn-warning pull-right"
+          (click)="rejectTimeSheet()">Reject</button>
+        </div>
+       
+
+        <!-- <button type="button"  *ngIf="this.dropDownId === '2'" class=" col-3 btn btn-warning pull-right " (click)="onSubmitApprovedClient()"> Approve Client</button> -->
+
+        <!-- <button type="button" *ngIf="this.dropDownId === '2'" class="btn ml-2 btn-warning"
+                          (click)="onUpdateTaskForm()">Approve</button>
+        <button type="button" *ngIf="this.dropDownId === '1'" class="btn ml-2 btn-warning"
+                          (click)="onSubmitTaskForm()">Reject</button> -->
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="legend">
+      <span class="color-box submittedBG"></span>
+      <span class="label">Submitted</span>
+    </div>
+    <div class="legend">
+      <span class="color-box rejectedBG"></span>
+      <span class="label">Reject</span>
+    </div>
+    <div class="legend">
+      <span class="color-box  approvedbyMangerBG"></span>
+      <span class="label">Approved By Manager</span>
+    </div>
+    <div class="legend">
+      <span class="color-box  boxapprovedbyClientBG"></span>
+      <span class="label">Approved By Client</span>
+    </div>
+    <div class="col-md-6">
+      {{countb <= 9? 0 : '' }}{{countb}} Row Selected
+    </div>
+    <div class="row g-0">
+      <div class="col-12">
+        <div class="table-responsive wrapper position-relative">
+          <table class="table table-hover" on-mouseleave="hoveredIndex = null">
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" [checked]="isAllCheckBoxChecked()" (change)="checkAllCheckBox($event)" />
+                </th>
+                <th scope="col">Timesheet Id</th>
+                <th scope="col">Project Name</th>
+                <th scope="col">Employee Name</th>
+                <th scope="col">Week No </th>
+                <th scope="col">From Date</th>
+                <th scope="col">To Date </th>
+                <th scope="col">Submitted Date</th>
+                <th scope="col">Status </th>
+                <th scope="col">Total Amount</th>
+                <th scope="col">Hours Worked</th>
+                <th scope="col">Hourly rate </th>
+                <th scope="col">Approved By Manager</th>
+                <th scope="col">Approved By Client</th>
+                <th scope="col">Rejected</th>
+                <th scope="col" *ngIf="this.dropDownId === '0'">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <tr *ngFor="let project of timesheetsData; let i = index" on-mouseover="hoveredIndex=i"
+                [ngClass]="getStatusClass(project)">
+                <td>
+                  <input type="checkbox" [checked]="isElementSelected(project)"
+                    (change)="addToSelectedElements(project, $event)" />
+                </td>
+                <td>{{ project.TimesheetId }}</td>
+                <td>{{ project.ProjectName }}</td>
+                <td>{{ project.EmployeeName }}</td>
+                <td>{{ project.WeekNo }}</td>
+                <td>{{ project.FromDate }}</td>
+                <td>{{ project.ToDate }}</td>
+                <td>{{ project.SubmittedDate }}</td>
+                <td>{{ project.StatusHistory }}</td>
+                <td>{{ project.TotalAmount }}</td>
+                <td>{{project.HoursWorked}}</td>
+                <td>{{ project.Hourlyrate }}</td>
+                <td>{{ project.ApprovedByManager }}</td>
+                <td>{{project.ApprovedByClient}}</td>
+                <td>{{project.Rejected}}</td>
+                <td>
+                  <button type="button" *ngIf="this.dropDownId === '0'" 
+                    class="simple-button onlyonHover ml-2" (click)="editProject(project,createTaskModal)">Edit</button>
+                  <!-- <button type="button" class="simple-button onlyonHover ml-2"
+                    (click)="allocateProject(project.ProjectId)">Allocate Employee</button> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-holder mt-2 d-flex">
+          <div>
+            Showing {{itemcount()}} Out Of {{totalRecords}} results
+          </div>
+          <div class="ms-auto">
+            <pagination-controls previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)">
+            </pagination-controls>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</div>
+
+<ng-template #createTaskModal>
+  <div class="modal-body">
+      <button type="button" class="close pull-right" (mousedown)="onClose()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+      </button>
+      <app-create-time-sheet [data]="parentData" (createTask)="addTask($event)"></app-create-time-sheet>
+  </div>
+</ng-template>
+
+<app-footer></app-footer>

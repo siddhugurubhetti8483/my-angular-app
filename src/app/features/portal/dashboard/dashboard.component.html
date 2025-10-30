@@ -1,0 +1,183 @@
+<div class="container-fluid">
+<app-header></app-header>
+
+<div id="main-content">
+        <div class="block-header">
+            <div class="row">
+                <div class="col-lg-5 col-md-8 col-sm-12">
+                    <h2>Dashboard</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="index.html"><i class="icon-home"></i></a>
+                        </li>
+                        <li class="breadcrumb-item active">Dashboard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card overflowhidden block-transparent bg-gd-dusk">
+                    <div class="body">
+                        <div class="number text-white">
+                            <h6>Active Employees</h6>
+                            <span>{{activeEmployee}}</span>
+                        </div>
+                        <!-- <small class="text-muted text-white">19% compared to last week</small> -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card overflowhidden block-transparent bg-gd-emerald">
+                    <div class="body">
+                        <div class="number text-white">
+                            <h6>Inactive Employees</h6>
+                            <span>{{inactiveEmployee}}</span>
+                        </div>
+                        <!-- <small class="text-muted text-white">19% compared to last week</small> -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card overflowhidden block-transparent bg-gd-lake">
+                    <div class="body">
+                        <div class="number text-white">
+                            <h6>Active Accounts</h6>
+                            <span>{{activeAccount}}</span>
+                        </div>
+                        <!-- <small class="text-muted text-white">19% compared to last week</small> -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="card overflowhidden block-transparent bg-gd-corporate">
+                    <div class="body">
+                        <div class="number text-white">
+                            <h6>Inactive Accounts</h6>
+                            <span>{{inactiveAccount}}</span>
+                        </div>
+                        <!-- <small class="text-muted text-white">19% compared to last week</small> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="info-holder py-3 border-bottom-1px"></div>
+        <div class="main">
+            <div class="search-holder d-flex py-3">
+              <div class="search-text-holder position-relative">
+                <input type="text" class="form-control" [(ngModel)]="searchText" (keyup)="suggestion(searchText)" placeholder="Search" />
+                <div *ngIf="searchTextBox" class="search-result-holder position-absolute">
+                  <h4>
+                    Recent Searches
+                  </h4>
+                  <ul class="sub-menu">
+                    <li *ngFor="let recentvalue of recentSearchData" (click)="selectSearch(recentvalue)"><span class="spinner"><i class="bi bi-clock"></i></span>
+                      <span class="org-name ml-2">{{recentvalue.FirstName}}</span>
+                      <span class="org-location ml-2"> {{recentvalue.RevisedLocation}}</span>
+                    </li>
+                  </ul>
+                  <h4>
+                    Other Suggestions
+                  </h4>
+                  <ul class="sub-menu">
+                    <li *ngFor="let value of searchValue" (click)="selectSearch(value)"><span class="spinner"><i class="bi bi-arrow-up-right"></i></span>
+                      <span class="org-name ml-2">{{value.FirstName}}</span>
+                      <span class="org-location ml-2"> {{value.RevisedLocation}}</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>   
+              <!-- <button type="button" class="simple-button">Apply Filter</button> -->
+              <!-- <i class="bi bi-box-arrow-up fs-lg import simple-button"></i> -->
+            </div>
+            <div class="row mx-0 mb-2">
+              <div class="col-md-6">
+                {{countb <= 9? 0 : '' }}{{countb}} Row Selected </div>
+                  <div class="col-md-6 d-flex justify-content-end">
+              </div>
+              <div class="tab">
+                <div class="table-responsive position-relative">
+                  <table id="excel" class="table table-hover" on-mouseleave="hoveredIndex=null">
+                    <thead>
+                      <tr>
+                        <th>
+                          <input type="checkbox" [checked]="isAllCheckBoxChecked()" (change)="checkAllCheckBox($event)" />
+                        </th>
+                        <th (click)="sort('name')" scope="col">
+                          <span class="d-inline-block">
+                            EMPLOYEE ID </span> <i class="bi bi-arrow-down-up" style="color: #1C7369;"></i>
+                        </th>
+                        <th scope="col">EMPLOYEE CODE</th>
+                        <th scope="col">FULL NAME</th>
+                        <!-- <th scope="col">GENDER</th> -->
+                        <th scope="col">EMPLOYEE TYPE</th>
+                        <!-- <th scope="col">DOB</th> -->
+                        <th scope="col">EMAIL id</th>
+                        <!-- <th scope="col">CONTACT NUMBER</th> -->
+                        <th scope="col">REVISED LOCATION</th>
+                        <th scope="col">DESIGNATION</th>
+                        <th scope="col">TOTAL EXPERIENCE</th>
+                        <!-- <th scope="col">SKILL </th> -->
+                        <th scope="col">L1 MANAGER</th>
+                        <!-- <th scope="col">HIGHEST EDUCATION</th> -->
+                        <th scope="col">CREATED BY</th>
+                        <th scope="col">CREATED ON</th>
+                        <th scope="col">MODIFIED BY</th>
+                        <th scope="col">MODIFIED ON</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let employee of employeeData | orderBy:key:reverse | filter:searchText  | paginate
+                            : {
+                                itemsPerPage: tableSize,
+                                currentPage: page,
+                                totalItems: count
+                              }; let i = index" on-mouseover="hoveredIndex=i">
+                        <td>
+                            <input type="checkbox" [checked]="isElementSelected(employee)"
+                                  (change)="addToSelectedElements(employee, $event)" />
+                        </td>
+                        
+                        <td>{{employee.EmployeeId}}</td>
+                        <td>{{employee.EmployeeCode}}</td>
+                        <td>{{employee.FirstName}} {{employee.MiddleName}} {{employee.LastName}}</td>
+                        <!-- <td>{{employee.Gender}}</td> -->
+                        <td>{{employee.EmployeeType}}</td>
+                        <!-- <td>{{employee.DateofBirth | date: 'dd/MM/yyyy'}}</td> -->
+                        <td>{{employee.OfficeEmailAddress}}</td>
+                        <!-- <td>{{employee.ContactNumber}}</td> -->
+                        <td>{{employee.RevisedLocation}}</td>
+                        <td>{{employee.Designation}}</td>
+                        <td>{{employee.TotalExperience}} Years</td>
+                        <!-- <td>{{employee.Skill}}</td> -->
+                        <td>{{employee.L1ManagerName}}</td>
+                        <!-- <td>{{employee.HighestEducation}}</td> -->
+                        <td>{{employee.CreatedBy}}</td>
+                        <td>{{employee.CreatedOn | date: 'dd-MM-yyyy'}}</td>
+                        <td>{{employee.ModifiedBy}}</td>
+                        <td>{{employee.ModifiedOn | date: 'dd-MM-yyyy'}}</td>
+                        <td>
+                          <span [ngStyle]="{'color': employee.EmploymentStatus ? 'green' : 'red' }">
+                            {{isDelete(employee.EmploymentStatus)}}
+                          </span>    
+                          
+                        </td>  
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div>
+                  <div class="pagination-holder mt-2 d-flex">
+                    <div>
+                      Showing {{itemcount()}} Out Of {{employeeData.length}} results
+                    </div>
+                    <div class="ms-auto">
+                      <pagination-controls previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)">
+                      </pagination-controls>
+                    </div>
+                  </div>
+                </div>
+              </div>
+<app-footer></app-footer>
+</div>

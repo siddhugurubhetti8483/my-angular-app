@@ -1,0 +1,167 @@
+<app-header></app-header>
+<div class="container-fluid">
+    <div class="info-holder py-3 border-bottom-1px">
+        <h4 class="title text-normal font-waight-normal">Timesheet</h4>
+        <div class="row mb-4">
+            <div class="col-md-6 d-flex">
+                <div class="index__group___QBBVK index__align-left____EMvN ">
+                    <div
+                        class="_buttonGroup_mp2h8_1 _size-small_mp2h8_43 _on-surface-1_mp2h8_57 displayInline margi-right">
+                        <a type="button" class="_button_mp2h8_1 _on-surface-1_mp2h8_57 _active_mp2h8_29"
+                            data-testid="calendar-header-view-switcher_week"
+                            routerLink="/app-view-time-sheet"><span>Day</span></a>
+                        <!-- <a type="button" class="_button_mp2h8_1 _on-surface-1_mp2h8_57"
+                            data-testid="calendar-header-view-switcher_month"
+                            routerLink="/app-timesheet-month-view"><span>Month</span></a> -->
+                    </div>
+
+                    <div class="Popover__targetWrapper___OHDmR displayInline">
+                        <div class="displayInline">
+                            <button
+                                class="_button_151u7_7 _priority-medium_151u7_97 _size-small_151u7_54 _on-surface-1_151u7_97"
+                                type="button" (click)="changeDates(-1)">
+                                <span aria-hidden="true" class="fa fa-chevron-left"></span>
+                            </button>
+                        </div>
+                        <button data-testid="date_picker_dropdown_target"
+                            class="_button_151u7_7 _priority-medium_151u7_97 _size-small_151u7_54 _on-surface-1_151u7_97"
+                            type="button">
+                            <span aria-hidden="true" class="fa fa-calendar" style="margin-right: 11px;"></span>
+                            <span>{{ dateRangeDisplay }} </span>
+
+
+                        </button>
+                        <div class="displayInline margi-right">
+                            <button
+                                class="_button_151u7_7 _priority-medium_151u7_97 _size-small_151u7_54 _on-surface-1_151u7_97"
+                                type="button" (click)="changeDates(1)">
+                                <span aria-hidden="true" class="fa fa-chevron-right"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="_button_mp2h8_1 _on-surface-1_mp2h8_57"
+                        data-testid="calendar-header-view-switcher_month"><span>
+                            {{convertHoursMinute(totalTimesheetHours).hours}}h
+                            {{convertHoursMinute(totalTimesheetHours).minutes}}m</span></button>
+                </div>
+            </div>
+            <div class="col-md-6 form-action d-flex justify-content-end">
+                <button class="btn btn1 btn-warning " (click)="openCreateTaskModal(createTaskModal, '')"
+                    type="button">Add New Task
+                </button>
+
+
+                <button class="btn btn1 btn-warning ml-2" data-toggle="modal" (click)="submitTimesheetBtnClick()"
+                    data-target="#exampleModalCenter">
+                    Submit
+                    Timesheet</button>
+
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="modalRef">
+        <div class="modal-overlay"></div>
+        <div class="modal" tabindex="-1" role="dialog" [ngStyle]="{ display: modalRef ? 'block' : 'none' }">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                </div>
+            </div>
+        </div>
+    </ng-container>
+    <ng-template #createTaskModal>
+        <div class="modal-body">
+            <button type="button" class="close pull-right" (mousedown)="onClose()" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <app-create-time-sheet [data]="parentData" (createTask)="addTask($event)"></app-create-time-sheet>
+        </div>
+    </ng-template>
+
+    <div style="margin-left: 50%; width: 100%;">
+        <div class="row cellinRowmode" *ngFor="let date of dates; let i = index">
+            <div class="cell day">{{ getDayOfWeek(date) }}, {{ date }}</div>
+            <div class="cell day" style="font-weight: bold"> {{convertHoursMinute(totalCalulatedhours[i + 1]).hours}}h
+                {{convertHoursMinute(totalCalulatedhours[i + 1]).minutes}}m </div>
+            <div class="hoverBox">
+                <div *ngFor="let time of times; let j = index">
+                    <div class="entry" [style.color]="getProjectColors(timesheetData[i][j].projectName).ForeGroundColor"
+                        [style.backgroundColor]="getProjectColors(timesheetData[i][j].projectName).BackGroundColor"
+                        *ngIf="timesheetData && timesheetData[i] && timesheetData[i][j]"
+                        (click)="getDetails(date, timesheetData[i][j], createTaskModal)">
+                        <div class="taskName">
+                            {{timesheetData[i][j].taskID}}
+                            <i class="fa fa-trash deleteBox"
+                                (click)="deleteTask($event,date, timesheetData[i][j], template)"></i>
+                        </div>
+                        <div class="projectName">
+                            {{timesheetData[i][j].projectID}}<span *ngIf="timesheetData[i][j].projectID">-</span>{{
+                            timesheetData[i][j].sprint_number }}
+                        </div>
+                        <span class="isBillable" title="Employee Status" *ngIf="timesheetData[i][j].isBillable">$</span>
+                        <span class="duration">
+                            {{convertHoursMinute(timesheetData[i][j].hours).hours}}h
+                            {{convertHoursMinute(timesheetData[i][j].hours).minutes}}m
+                        </span>
+                    </div>
+                </div>
+                <button class="add-task-button" (click)="openCreateTaskModal(createTaskModal, date)">Add Task</button>
+            </div>
+        </div>
+    </div>
+    <ng-template #template>
+        <h5 class="card card-block card-header" style="text-align: center;margin-bottom: 0px;"> Do you want to confirm?
+        </h5>
+        <div class="modal-body text-center">
+            <button type="button" class="btn btn-primary " (click)="confirm()" style="margin-right: 15px;">Yes</button>
+            <button type="button" class="btn btn-default" (click)="decline()">No</button>
+        </div>
+    </ng-template>
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Submit Timesheet</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <h4 *ngIf="projectSummaries.length == 0" style="margin-left: 15px;">
+                    No records found !!
+                </h4>
+                <span style="margin-left: 15px;" *ngIf="projectSummaries.length >= 1">
+                    <span _ngcontent-mcg-c84="" aria-hidden="true" class="fa fa-calendar"
+                        style="margin-right: 5px;margin-left: 5px;"></span>
+                    From {{rangeStartDate | date}} To
+                    <span _ngcontent-mcg-c84="" aria-hidden="true" class="fa fa-calendar"
+                        style="margin-right: 5px;margin-left: 5px;"></span> {{rangeEndDate | date}}</span>
+                <div class="modal-body">
+                    <table class="table-striped" *ngIf="projectSummaries.length >= 1">
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Manager Name</th>
+                                <th>Total Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let time of projectSummaries; let j = index">
+                                <td id="projectName">{{time.projectName}} </td>
+                                <td id="managerName">{{time.projectManager}}</td>
+                                <td id="totalHours">{{time.hoursPart }}h {{time.minutesPart}}m </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <span *ngIf="projectSummaries.length >= 1">Are You Sure you want to Submit Timesheet ?</span>
+                </div>
+                <div class="modal-footer" *ngIf="projectSummaries.length >= 1">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal"
+                        (click)="submitTimesheet()">Submit Timesheet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

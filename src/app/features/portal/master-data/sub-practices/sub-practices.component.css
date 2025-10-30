@@ -1,0 +1,42 @@
+.table th:nth-child(1) {
+    position: sticky;
+    left: 0px;
+    background-color: #BBBCBC
+}
+
+.table th:nth-child(2) {
+    position: sticky;
+    left: 37px;
+    background-color: #BBBCBC
+}
+
+.table td:nth-child(1) {
+    position: sticky;
+    left: 0px;
+    background-color: #ffffff
+}
+
+.table td:nth-child(2) {
+    position: sticky;
+    left: 37px;
+    background-color: #ffffff
+}
+
+.table th:last-child {
+    position: sticky;
+    right: 0;
+    background-color: #BBBCBC
+}
+
+.table td:last-child {
+    position: sticky;
+    right: 0;
+    background-color: #ffffff
+}
+
+.wrap-word-length{
+    word-wrap: break-word;
+    min-width: 220px;
+    max-width: 250px;
+    white-space:normal;
+  }

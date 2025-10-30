@@ -1,0 +1,137 @@
+@import url("https://fonts.googleapis.com/css?family=Open+Sans");
+
+.table th:nth-child(1) {
+  position: sticky;
+  left: 0px;
+  background-color: #BBBCBC
+}
+
+.table th:nth-child(2) {
+  position: sticky;
+  left: 37px;
+  background-color: #BBBCBC
+}
+
+.table td:nth-child(1) {
+  position: sticky;
+  left: 0px;
+  background-color: #ffffff
+}
+
+.table td:nth-child(2) {
+  position: sticky;
+  left: 37px;
+  background-color: #ffffff
+}
+
+.table th:last-child {
+  position: sticky;
+  right: 0;
+  background-color: #BBBCBC
+}
+
+.table td:last-child {
+  position: sticky;
+  right: 0;
+  background-color: #ffffff
+}
+.table th:nth-child(7), .table td:nth-child(7), .table th:nth-child(9), .table td:nth-child(9) {
+  min-width: 160px;
+}
+.modal-content{
+  background-color: #ffffff;
+  } 
+.list-group {
+  top: 0;
+  right: 0;
+}
+
+.wrap-word-length{
+  word-wrap: break-word;
+  min-width: 220px;
+  max-width: 250px;
+  white-space:normal;
+}
+
+.sidebar {
+  width: 300px;
+  height: 100%;
+  position: fixed;
+  top: 65px;
+  right: -300px;
+  background-color: #f0f0f0;
+  transition: left 0.3s ease;
+}
+
+.sidebar-open {
+  right: 0;
+  z-index: 1;
+}
+
+/* Backdrop Styles */
+  .backdrop-open {
+  width: 100%;
+  height: 100%;
+  background-color: rgb(0 0 0 / 31%) !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.sidebar-text {
+  margin: 10px;
+}
+  
+.accordion-icon {
+  margin-right: 10px;
+  font-size: 14px;
+  margin: 10px;
+  color: rgb(255, 107, 49);
+}
+  
+.accordion-content{
+  margin-right: 10px;
+  font-size: 14px;
+  margin: 10px;
+  color: lightslategray;
+}
+  
+.accordion-item{
+  margin-right: 10px;
+  font-size: 16px;
+  margin: 20px;
+  color: gray;
+}
+
+.circular-rectangle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 250px; /* Adjust the width according to your requirements */
+  height: 30px; /* Adjust the height according to your requirements */
+  border: 2px solid rgb(255, 144, 119);
+  border-radius: 20px; /* Adjust the border-radius to create a circular rectangle effect */
+  padding: 0 10px;
+  background-color: rgb(255, 255, 255);
+  white-space: nowrap; /* Prevent the selected content from wrapping to a new line */
+  overflow: hidden; /* Hide any overflowing content beyond the container */
+  text-overflow: ellipsis; /* Show ellipsis (...) for overflowing content */
+}
+
+.selected-content {
+  flex: 1; /* This will allow the selected content to take all available space */
+}
+
+.circular-rectangle-container {
+  display: flex;
+  align-items: center;
+}
+
+.cancel-icon {
+  background-color: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: rgb(255, 144, 119);
+}

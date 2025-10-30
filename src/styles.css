@@ -1,0 +1,403 @@
+/* You can add global styles to this file, and also import other style files */
+@import "~bootstrap-icons/font/bootstrap-icons.css";
+/* width */
+
+::-webkit-scrollbar-button{height:8px;}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+    box-shadow: inset 0 0 5px grey; 
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888; 
+    border-radius: 10px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+  }
+.p-relative {
+    position:  relative !important;
+}
+app-header {
+    position: absolute;
+    top:0;
+    width: 100%;
+}
+app-list-accounts, 
+app-list-project, 
+app-list-employees, 
+app-list-employee-allocation, 
+app-add-edit-component,
+app-add-edit-employee,
+app-allocate-project,
+app-add-edit-project,
+app-master-data {
+    display: block;
+    margin-top: 68px;
+
+}
+app-list-accounts .container-fluid, 
+app-list-project .container-fluid, 
+app-list-employees .container-fluid, 
+app-list-employee-allocation .container-fluid,
+app-add-edit-component .container-fluid,
+app-add-edit-project .container-fluid,
+app-add-edit-employee .container-fluid,
+app-allocate-project .container-fluid,
+app-master-data .container-fluid
+{
+    background-color: #f4f4f4;
+}
+.border-bottom-1px {
+    border-bottom: 1px solid #cccccc;
+}
+
+.font-waight-light {
+    font-weight: 400;
+}
+
+.font-waight-normal {
+    font-weight: 500;
+}
+.list-group.position-absolute {
+    top: 0;
+    right: 0;
+}
+.list-group.position-absolute button i.bi {
+    margin-right: 10px;
+}
+
+
+.box-layout {
+    padding: 10px;
+    box-shadow: 0px 2px 2px #24823266;
+    border-radius: 8px;
+    min-width: 180px;
+    min-height: 66px;
+    margin-right: 20px;
+    justify-content: space-around;
+    background-color: #f0f0f0;
+    letter-spacing: 0.1px;
+    align-items: center;
+}
+
+.box-layout img {
+    width: 30px;
+    float: left;
+    margin-right: 10px;
+    margin-top: 10px;
+}
+
+.box-layout .sub-title {
+    font-size: 12px;
+}
+
+.box-layout span {
+    font-size: 22px;
+}
+
+.box-layout.ac-total {
+    color: #1c94d0;
+    box-shadow: 0px 2px 2px #058acc66;
+    background-color: #ffffff;
+}
+.box-layout.ac-active {
+    color: #248232;
+    box-shadow: 0px 2px 2px #24823266;
+    background-color: #c5fdcf66;
+}
+.box-layout.ac-inactive {
+    color: #424242;
+    box-shadow: 0px 2px 2px #00000066;
+}
+
+.justify-content-end button[type='button'].btn.btn-warning {
+    height: 40px;
+}
+
+.search-holder.d-flex {
+    justify-content: flex-start;
+}
+.search-holder.d-flex .search-text-holder {
+    flex-grow: 2;
+}
+.search-holder.d-flex .search-text-holder input {
+    width: max-content;
+    width: 100%;
+    border-width: 0;
+    padding: 8px 10px;
+}
+.search-holder.d-flex input[type="text"]:focus-visible {
+   /* outline: none !important; */
+}
+
+
+.search-holder.d-flex button[type="button"] {
+    margin: 0 10px;
+}
+
+.search-holder.d-flex .search-result-holder {
+    z-index: 1;
+    background: #fff;
+    width: 100%;
+    box-shadow: 0 0 3px #cccccc;
+}
+
+.search-holder.d-flex .search-result-holder h4 {
+    background: #f4f4f4;
+    font-weight: 500;
+    padding: 8px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+.search-holder.d-flex .search-result-holder ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+.search-holder.d-flex .search-result-holder ul li {
+    padding: 5px;
+}
+
+.simple-button {
+    color: #F5823B;
+    background: #FFFFFF;
+    border: 2px solid #F5823B;
+    border-radius: 4px;
+    min-width: 35px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.simple-button:hover {
+    color: #ffffff;
+    background: #F5823B;
+    border: 2px solid #F5823B;
+}
+
+table.table thead tr th {
+    background-color: #bbbcbc;
+    vertical-align: top;
+    font-weight: 500;
+}
+table.table tbody tr td {
+    height: 55px;
+    background-color: #ffffff;
+}
+table.table tbody tr td button.onlyonHover {
+    visibility: hidden;
+}
+table.table tbody tr:hover td button.onlyonHover {
+    visibility: visible;
+}
+.no-border {
+    border-color: rgba(0,0,0,0);
+}
+.no-bg {
+    background-color: rgba(0,0,0,0);
+}
+.ml-2 {
+    margin-left: 10px;
+}
+
+.selectbtn {
+    background-color: #F5823B;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    margin: 0 5px;
+}
+.selectbtn i {
+    margin-right: 5px;
+}
+.selectbtn:hover {
+    background-color: #F5823B;
+}
+.selectbtn[disabled] {
+    background-color: #f6b68e;
+}
+.pagination-holder {
+    display: flex;
+}
+.pagination-holder pagination-controls pagination-template ul li {
+    background-color: #a7a8aa;
+    color: #fff;
+    border-radius: 5px;
+    margin: 0 3px;
+}
+.pagination-holder pagination-controls pagination-template ul li a:hover,
+.pagination-holder pagination-controls pagination-template ul li.current
+{
+    background-color: #f5823b;
+    border-radius: 5px;
+}
+.pagination-holder pagination-controls pagination-template ul li.pagination-previous{
+   
+
+}
+
+.header p {
+    margin-bottom: 0;
+}
+
+.form-group .form-control {
+    border-width: 2px;
+    background-color: #f4f4f4;
+}
+.form-group .form-control[disabled] {
+    background-color: #cccccc;
+}
+
+.form-group .form-control[type="text"]:focus, 
+.form-group select.form-control:focus,
+.form-group .form-control[type="date"]:focus, 
+.form-group textarea.form-control:focus {
+    border-color: #2297d1;
+    border-width: 2px;
+}
+.form-group select {
+        background: url(src\assets\media\dropdownArrow.png) no-repeat;
+        background-position: right;
+        background-position-x: 99%
+}
+.form-group input[type=checkbox] {
+    accent-color: #F5823B;
+}
+.form-group .form-check-input:before {
+    border: 2px solid gray;
+}
+
+.form-group .form-check-input:checked::before {
+    border: 2px solid #F5823B;
+    background: radial-gradient(#F5823B 36%, transparent 38%);
+}
+.form-group .form-check-input:checked {
+    background-color: #F5823B;
+    border-color: #F5823B;
+}
+.form-group .date {
+    background: url(src\assets\media\calenderSymbol.png) no-repeat right ;
+    background-position-x: 98%;
+    background-color: #f4f4f4;
+}
+
+.btn:active:focus, .btn:focus {
+    box-shadow: none !important;
+}
+
+button.close {
+    border: none;
+    background: none;
+}
+button.close span {
+    font-size: 20px;
+    line-height: 17px;
+}
+.alert p {
+    margin-bottom: 0;
+}
+.download-box {
+    text-align: center;
+}
+.download-box button.downloadbtn {
+    float: left;
+    background-color: rgba(0,0,0,0);
+    border: none;
+    color: #F5823B;
+}
+.download-box button.downloadbtn:after {
+    content: '';
+    display: block;
+    clear: both;
+    width: 100%;
+}
+.download-box .innerblock {
+    background-color: #f2f2f2;
+    border: 2px dashed #cccccc;
+}
+.download-box .innerblock p {
+    margin-bottom: 2px;
+}
+.dropdown-menu>li>a {
+    padding: 7px 0;
+    display: block;
+}
+.ml-minus-15px {
+    margin-left: -15px;
+}
+.tab-holder .side-tabs {
+    box-shadow: 0 0 7px #999;
+    padding-right: 0;
+}
+.tab-holder .side-tabs button.nav-link{
+    border-radius: 0;
+    padding: 20px 20px;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-weight: 400;
+    font-size: 17px;
+    border-bottom: 1px solid #777777;
+    background-color: #ffffff;
+    display: block;
+}
+.tab-holder .side-tabs button.nav-link.active {
+    background-color: #F5823B;
+    color: #fff;
+}
+label.required::after {
+    content: '*';
+    color: #ff0000;
+    margin: 0 0 0 3px;
+}
+
+.disable {
+    pointer-events: none;
+}
+.date:focus {
+    background: #F4F4F4;
+}
+.radiobuttons {
+    text-align: left;
+    letter-spacing: 0.05px;
+    color: #75787B;
+}
+.form-check-inline {
+    margin-right: 2rem;
+}
+.form-check-input {
+    visibility: hidden;
+}
+.form-check-input:before {
+    border: 2px solid gray;
+    height: 1.1em;
+    width: 1.1em;
+    border-radius: 50%;
+    display: block;
+    content: " ";
+    cursor: pointer;
+    visibility: visible;
+}
+.form-check-input:checked::before {
+    border: 2px solid #F5823B;
+    background: radial-gradient(#F5823B 36%, transparent 38%);
+}
+.form-check-label{
+    margin-top: 1.5px;
+}
+
+.modal-content {
+    background: #ffffff;
+}
+td, th {
+    white-space: nowrap;
+    overflow: hidden;
+  }

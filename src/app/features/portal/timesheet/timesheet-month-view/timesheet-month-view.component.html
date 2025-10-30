@@ -1,0 +1,109 @@
+<app-header></app-header>
+
+<div class="container-fluid">
+  <div class="info-holder py-3 border-bottom-1px">
+    <h4 class="title text-normal font-weight-normal">Timesheet</h4>
+    <div class="row mb-4">
+      <div class="col-md-6 d-flex">
+        <div class="index__group___QBBVK index__align-left____EMvN">
+          <div class="_buttonGroup_mp2h8_1 _size-small_mp2h8_43 _on-surface-1_mp2h8_57 displayInline margi-right">
+            <a type="button" class="_button_mp2h8_1 _on-surface-1_mp2h8_57" data-testid="calendar-header-view-switcher_day">
+              <span>Day</span>
+            </a>
+            <a type="button" class="_button_mp2h8_1 _on-surface-1_mp2h8_57" data-testid="calendar-header-view-switcher_week" routerLink="/app-view-time-sheet">
+              <span>Week</span>
+            </a>
+            <a type="button" class="_button_mp2h8_1 _on-surface-1_mp2h8_57 _active_mp2h8_29" data-testid="calendar-header-view-switcher_month" routerLink="/app-timesheet-month-view">
+              <span>Month</span>
+            </a>
+          </div>
+          <div class="Popover__targetWrapper___OHDmR displayInline">
+            <div class="displayInline">
+              <button class="_button_151u7_7 _priority-medium_151u7_97 _size-small_151u7_54 _on-surface-1_151u7_97" type="button" (click)="changeDates(-1)">
+                <span aria-hidden="true" class="fa fa-chevron-left"></span>
+              </button>
+            </div>
+            <button data-testid="date_picker_dropdown_target" class="_button_151u7_7 _priority-medium_151u7_97 _size-small_151u7_54 _on-surface-1_151u7_97" type="button">
+              <span aria-hidden="true" class="fa fa-calendar" style="margin-right: 11px;"></span>
+              <span>{{ monthLabel }}</span>
+            </button>
+            <div class="displayInline margi-right">
+              <button class="_button_151u7_7 _priority-medium_151u7_97 _size-small_151u7_54 _on-surface-1_151u7_97" type="button" (click)="changeDates(1)">
+                <span aria-hidden="true" class="fa fa-chevron-right"></span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="_button_mp2h8_1 _on-surface-1_mp2h8_57" data-testid="calendar-header-view-switcher_month">
+            <span>11h 15m</span>
+          </button>
+        </div>
+      </div>
+      <div class="col-md-6 form-action d-flex justify-content-end">
+        <button class="btn btn1 btn-warning" (click)="openCreateTaskModal(createTaskModal, this.getCurrentDateFormatted())" type="button">Add New Task</button>
+        <button class="btn btn1 btn-warning ml-2" (click)="submitTimesheet()" type="button">Submit Timesheet</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="modalRef">
+    <div class="modal-overlay"></div>
+    <div class="modal" tabindex="-1" role="dialog" [ngStyle]="{ display: modalRef ? 'block' : 'none' }">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <!-- Add modal content here -->
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #createTaskModal>
+    <div class="modal-body">
+      <button type="button" class="close pull-right" (mousedown)="onClose()" aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+      <app-create-time-sheet [data]="parentData" (createTask)="addTask($event)"></app-create-time-sheet>
+    </div>
+  </ng-template>
+
+  <div class="timesheet">
+    <div class="week-row" *ngFor="let week of weeks; let i = index">
+      <div class="row cellinRowmode week" *ngFor="let date of week; let j = index">
+        <ng-container *ngIf="date">
+          <div class="cell day">{{ getDayOfWeek(date.toString()) }}, {{ date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) }}</div>
+          <div class="cell day">8 h 12 m</div>
+          <div class="hoverBox">
+            <ng-container *ngFor="let time of times; let k = index">
+              <div class="entry" *ngIf="timesheetData[i * 7 + j + 1]?.[k]" (click)="getDetails(date, timesheetData[i * 7 + j + 1]?.[k], createTaskModal)">
+                <div class="taskName">{{ timesheetData[i * 7 + j + 1]?.[k]?.taskID }}<i class="fa fa-trash deleteBox" (click)="deleteTask($event, date, timesheetData[i * 7 + j + 1]?.[k], template)"></i></div>
+                <div class="projectName">{{ timesheetData[i * 7 + j + 1]?.[k]?.projectID }}-{{ timesheetData[i * 7 + j + 1]?.[k]?.sprint_number }}</div>
+                <span class="isBillable" title="Employee Status" *ngIf="timesheetData[i * 7 + j + 1]?.[k]?.isBillable">$</span>
+                <span class="duration">{{ timesheetData[i * 7 + j + 1]?.[k]?.hours }}</span>
+              </div>
+            </ng-container>
+            <button class="add-task-button" (click)="openCreateTaskModal(createTaskModal, week[0])">Add Task</button>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="!date">
+          <!-- Handle null values (empty cells) in the grid -->
+          <div class="cell day"></div>
+          <div class="cell day"></div>
+          <div class="hoverBox"></div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  
+  
+  
+
+  <ng-template #template>
+    <h5 class="card card-block card-header" style="text-align: center;margin-bottom: 0px;">Do you want to confirm?</h5>
+    <div class="modal-body text-center">
+      <button type="button" class="btn btn-primary" (click)="confirm()" style="margin-right: 15px;">Yes</button>
+      <button type="button" class="btn btn-default" (click)="decline()">No</button>
+    </div>
+  </ng-template>
+</div>

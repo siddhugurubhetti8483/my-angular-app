@@ -1,0 +1,304 @@
+<app-header></app-header>
+<div class="container-fluid">
+
+    <div class="row justify-content-md-center clearfix">
+        <div class="col-md-9">
+            <div class="card mt-3">
+                <div class="header">
+                    <div *ngIf="isAddMode">
+                        <h2>Add a New Employee</h2>
+                        <p>Please fill below form to onboard a new employee</p>
+                    </div>
+                    <div *ngIf="!isAddMode">
+                        <h2>Edit Employee</h2>
+                        <p>Please fill below form to edit data of an existing employee</p>
+                    </div>
+                </div>
+                <div class="body">
+                    <form [formGroup]="employeesForm" (ngSubmit)="onSubmit()" class="form-group" method="post"
+                        novalidate>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label class="required">First Name</label>
+                                <input type="text" formControlName="FirstName" class=" form-control textbox-text"
+                                    placeholder="Enter first name" appRemoveSpace appAlphabetsOnly
+                                    [ngClass]="isAddMode == false ? 'disable' : ''" 
+                                    [ngClass]="{ 'is-invalid': submitted && f['FirstName'].errors }"/>
+                                <div *ngIf="submitted && f['FirstName'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['FirstName'].errors['required']">First Name is required</div>
+                                    <div *ngIf="f['FirstName'].errors['maxlength']">
+                                        First Name must not exceed 20 characters
+                                    </div>
+                                    <div *ngIf="f['FirstName'].errors['pattern']">
+                                        First Name must in characters.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <label class="required">Last Name</label>
+                                <input type="text" formControlName="LastName" class="form-control textbox-text"
+                                    placeholder="Enter last name" appRemoveSpace appAlphabetsOnly
+                                    [ngClass]="isAddMode == false ? 'disable' : ''"
+                                    [ngClass]="{ 'is-invalid': submitted && f['LastName'].errors }" />
+                                <div *ngIf="submitted && f['LastName'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['LastName'].errors['required']">Last Name is required</div>
+                                    <div *ngIf="f['LastName'].errors['maxlength']">
+                                        Last Name must not exceed 20 characters
+                                    </div>
+                                    <div *ngIf="f['LastName'].errors['pattern']">
+                                        Last Name must in characters
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label>Middle Name</label>
+                                <input type="text" formControlName="MiddleName" class="form-control textbox-text"
+                                    placeholder="Enter middle name" appRemoveSpace appAlphabetsOnly
+                                    [ngClass]="isAddMode == false ? 'disable' : ''" 
+                                    [ngClass]="{ 'is-invalid': submitted && f['MiddleName'].errors }"/>
+                                <div *ngIf="submitted && f['MiddleName'].errors" class="invalid-feedback">
+                                    <!-- <div *ngIf="f['MiddleName'].errors['required']">Middle Name is required</div> -->
+                                    <div *ngIf="f['MiddleName'].errors['maxlength']">
+                                        Middle Name must not exceed 20 characters
+                                    </div>
+                                    <div *ngIf="f['MiddleName'].errors['pattern']">
+                                        Middle Name must in characters
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <label class="required">Official Email ID</label>
+                                <input type="text" formControlName="OfficeEmailAddress" class="form-control textbox-text"
+                                    placeholder="Enter official email ID" appRemoveSpace
+                                    [ngClass]="isAddMode == false ? 'disable' : ''"
+                                    [ngClass]="{ 'is-invalid': submitted && f['OfficeEmailAddress'].errors }" />
+                                <div *ngIf="submitted && f['OfficeEmailAddress'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['OfficeEmailAddress'].errors['required']">Official Email ID is
+                                        required
+                                    </div>
+                                    <div *ngIf="f['OfficeEmailAddress'].errors['pattern']">Official Email ID is invalid
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- <div class="col-6">
+                                <label class="required">Official Email ID</label>
+                                <input type="text" formControlName="OfficeEmailAddress"
+                                    class="form-control textbox-text" placeholder="Enter official email ID" [ngClass]="isAddMode == false ? 'disable' : ''"
+                                    appRemoveSpace
+                                    [ngClass]="{ 'is-invalid': submitted && f['OfficeEmailAddress'].errors }" />
+                                <div *ngIf="submitted && f['OfficeEmailAddress'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['OfficeEmailAddress'].errors['required']">Official Email ID is
+                                        required
+                                    </div>
+                                    <div *ngIf="f['OfficeEmailAddress'].errors['pattern']">Official Email ID is invalid
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label class="required">Employee Type</label>
+                                <select formControlName="EmployeeTypeId" class="form-control dropdown" appRemoveSpace
+                                    [ngClass]="isAddMode == false ? 'disable' : ''"
+                                    [ngClass]="{ 'is-invalid': submitted && f['EmployeeTypeId'].errors }">
+                                    <option value=null disabled selected hidden>- Select employee type -</option>
+                                    <option *ngFor="let employeeTypeDeatil of employeeTypeDeatils"
+                                        [value]="employeeTypeDeatil.EmployeeTypeId">
+                                        {{employeeTypeDeatil.Type}}</option>
+                                </select>
+                                <div *ngIf="submitted && f['EmployeeTypeId'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['EmployeeTypeId'].errors['required']">Employee type is required
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="required">Employee Code</label>
+                                <input type="text" formControlName="EmployeeCode" readonly
+                                    placeholder="Enter employee code" class="form-control textbox-text" appRemoveSpace
+                                    [ngClass]="isAddMode == false ? 'disable' : ''" 
+                                    [ngClass]="{ 'is-invalid': submitted && f['EmployeeCode'].errors }"/>
+                                <div *ngIf="submitted && f['EmployeeCode'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['EmployeeCode'].errors['required']">Employee code is required</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- [ngClass]="isAddMode == false ? 'disable' : ''" -->
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label class="required">Date of Joining</label>
+                                <input type="date" formControlName="DateofJoining" placeholder="- Select date -"
+                                    class="form-control textbox-text" required appRemoveSpace
+                                    [ngClass]="isAddMode == false ? 'disable' : ''"
+                                    [ngClass]="{ 'is-invalid': submitted && f['DateofJoining'].errors }" />
+                                <div *ngIf="submitted && f['DateofJoining'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['DateofJoining'].errors['required']">Date of joining is
+                                        required</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="required">Revised Location</label>
+                                <select formControlName="RevisedLocationId" class="form-control dropdown"
+                                    [ngClass]="isAddMode == false ? 'disable' : ''"
+                                    [ngClass]="{ 'is-invalid': submitted && f['RevisedLocationId'].errors }">
+                                    <option value=null disabled selected hidden>- Select revised location -</option>
+                                    <option *ngFor="let revisedLocation of revisedLocationDetails"
+                                        [ngValue]='revisedLocation.Id'>
+                                        {{revisedLocation.Name}}</option>
+                                </select>
+                                <div *ngIf="submitted && f['RevisedLocationId'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['RevisedLocationId'].errors['required']">Revised location is
+                                        required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label class="required">L1 Manager</label>
+                                <select formControlName="L1ManagerName" class="form-control dropdown" 
+                                [ngClass]="{ 'is-invalid': submitted && f['L1ManagerName'].errors }">
+                                    <option value=null disabled selected hidden>- Select reporting manager -
+                                    </option>
+                                    <option *ngFor="let reportingManager of ManagerDetails"
+                                        [ngValue]='reportingManager.L1ManagerName'>
+                                        {{reportingManager.FirstName+' '+reportingManager.LastName }}</option>
+                                </select>
+                                <div *ngIf="submitted && f['L1ManagerName'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['L1ManagerName'].errors['required']">Reporting manager is
+                                        required</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="required">Sub Practice Name</label>
+                                <select formControlName="SubPracticeId" class="form-control dropdown"
+                                    [ngClass]="{ 'is-invalid': submitted && submitted && f['SubPracticeId'].errors }">
+                                    <option value=null disabled selected hidden>- Select sub practice name -
+                                    </option>
+                                    <option *ngFor="let subPractice of subPracticeDetails"
+                                        [ngValue]='subPractice.SubPracticeId'>
+                                        {{subPractice.Name}}</option>
+                                </select>
+                                <div *ngIf="submitted && f['SubPracticeId'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['SubPracticeId'].errors['required']">Sub practice name is
+                                        required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label class="required">Designation</label>
+                                <input type="text" formControlName="Designation" class="form-control textbox-text"
+                                    placeholder="Enter designation" maxlength="50"
+                                    [ngClass]="{ 'is-invalid': submitted && f['Designation'].errors }" />
+                                <div *ngIf="submitted && f['Designation'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['Designation'].errors['required']">Designation is required</div>
+                                    <div *ngIf="f['Designation'].errors['pattern']">
+                                        Invalid characters. Only alphabets and spaces are allowed.
+                                    </div>
+                                    <div *ngIf="f['Designation'].errors['maxlength']">
+                                        Designation must not exceed 50 characters
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="required">Total Experience</label>
+                                <input type="number" step="0.01" formControlName="TotalExperience" [min]="0"
+                                [ngClass]="isAddMode == false ? 'disable' : ''" class="form-control textbox-text"
+                                [ngClass]="{ 'is-invalid': submitted && f['TotalExperience'].errors }"
+                                placeholder="Enter total experience" appDecimalInput />
+                              
+
+                                <!-- <input type="decimal" formControlName="TotalExperience" class="form-control textbox-text"
+                                    placeholder="Enter total experience"  appRemoveSpace 
+                                    [ngClass]="{ 'is-invalid': submitted && f['TotalExperience'].errors }" /> -->
+                                <div *ngIf="submitted && f['TotalExperience'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['TotalExperience'].errors['required']">
+                                        Total experience is required
+                                    </div>
+                                    <div *ngIf="f['TotalExperience'].errors['pattern']">
+                                        Total experience must be numeric and should't exceed 2 digits after
+                                        decimal point
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label>Employment Status </label>
+                                <br>
+                                <label style="margin-top: 10px;">
+                                    <input type="checkbox" formControlName="EmploymentStatus" value="true">
+                                    ACTIVE
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <label class="checkbox-inline ">Is Engineering</label>
+                                <br>
+                                <label style="margin-top: 10px;">
+                                    <input type="checkbox" formControlName="IsEngineering" value="true">
+                                    YES
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <label>Is Next Assignment Identified</label>
+                                <br>
+                                <label style="margin-top: 10px;">
+                                    <input type='checkbox' id='abc' (change)="checked('abc')"
+                                        formControlName="IsNextAssignmentIdentified">
+                                    YES
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4" *ngIf="checkboxValue">
+                            <div class="col-6">
+                                <label>Next Assignment Name</label>
+                                <input type="text" formControlName="NextAssignmentName"
+                                    class="form-control textbox-text" placeholder="Enter next assignment name"
+                                    [ngClass]="{ 'is-invalid': submitted && f['NextAssignmentName'].errors }" />
+                                <div *ngIf="submitted && f['NextAssignmentName'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['NextAssignmentName'].errors['pattern']">
+                                        Enter a valid assignment name
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label>Next Assignment Start Date</label>
+                                <input type="date" class="form-control textbox-text"
+                                    formControlName="NextAssignmentStartDate" placeholder="- Select date -"
+                                    [min]="getCurrentDate()" />
+                            </div>
+                        </div>
+                        <div class="col-6" hidden>
+                            <label>Date of Marriage</label>
+                            <input type="date" formControlName="DateofMarriage" placeholder="- Select date -"
+                                class="form-control textbox-text date" />
+                        </div>
+
+                        <div class="form-action d-flex justify-content-end align-items-start">
+                            <button type="submit" [routerLink]="['/list-employee']" class="btn simple-button">Cancel
+                            </button>
+                            <button type="submit" class="btn btn-warning ml-2">
+                                <span *ngIf="isAddMode">Submit</span>
+                                <span *ngIf="!isAddMode">Update</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

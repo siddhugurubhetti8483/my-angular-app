@@ -1,0 +1,219 @@
+<app-header></app-header>
+<div class="container-fluid #cccccc">
+  <div class="row justify-content-md-center clearfix">
+    <div class="col-lg-12">
+      <div class="card mt-6">
+        <form [formGroup]="employeeAllocationForm" class="form-group">
+          <div class="row justify-content-md-center">
+            <div class="col-md-3">
+              <label class="form-label required" for="ProjectId">
+                Project-Name</label>
+              <select formControlName="ProjectId" [(ngModel)]="projectId1" class="form-select"
+                (change)="ProjectDropdownChange($event)"
+                [ngClass]="{ 'is-invalid':  employeeAllocationForm.get('ProjectId')?.touched  && employeeAllocationForm.get('ProjectId')?.value === 0 || submitted &&  employeeAllocationForm.get('ProjectId')?.errors || employeeAllocationForm.get('ProjectId')?.value === 0 && submitted}">
+                <option disabled selected value="0">Select Project</option>
+                <option *ngFor="let data of activeProjects" value="{{ data.ProjectId }}">
+                  {{ data.ProjectName }}
+                </option>
+              </select>
+              <div class="invalid-feedback">
+                <div
+                  *ngIf=" employeeAllocationForm.get('ProjectId')?.touched  && employeeAllocationForm.get('ProjectId')?.value === 0 || submitted &&  employeeAllocationForm.get('ProjectId')?.errors || employeeAllocationForm.get('ProjectId')?.value === 0 && submitted ">
+                  Project Name is required</div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="tab">
+        <h4 class="title text-normal font-waight-normal">Allocated Employee</h4>
+        <div class="table-responsive" #scrollMe>
+          <table id="excel" class="table table-hover" on-mouseleave="hoveredIndex = null">
+            <thead>
+              <tr>
+                <th scope="col">EmployeeCode</th>
+                <th scope="col">Employee Name</th>
+                <th scope="col">UTILIZED PERCENTAGE</th>
+                <th scope="col">AVAILABLE PERCENTAGE</th>
+                <th scope="col">Enter Allocation %</th>
+                <th scope="col">Is billable</th>
+                <th scope="col">Skills</th>
+                <th scope="col">Official Email</th>
+                <th scope="col">EmployeeType</th>
+                <th scope="col">Employee Start date</th>
+                <th scope="col">Employee End date</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody #myScrollContainer>
+              <tr *ngFor="let item of allocatedEmployeesList">
+                <td>
+                  {{ item.EmployeeCode }} / <b>{{ item.EmployeeId }}</b>
+                </td>
+                <td>{{ item.EmployeeName }}</td>
+                <td>{{ item.UtilizationPercentage}} </td>
+                <td>{{ item.AvailablePercentage }}</td>
+                <td>
+                  <input type="text" pattern="[0-9]*" required [(ngModel)]="item.EnterAllocation" id={{item.ProjectId}}
+                    placeholder="Enter Allocation %" (change)="util($event,item.EmployeeId)" (input)="onInput($event)"
+                    class="form-control textbox-text" />
+                  <div *ngIf="item.EnterAllocation> item.AvailablePercentage" class="invalid-feedback d-block">
+                    <div>
+                      Enter value less than {{item.AvailablePercentage}}
+                    </div>
+                  </div>
+                </td>
+                <td>{{ item.IsBillable }}</td>
+                <td>{{ item.Skills }}</td>
+                <td>{{ item.OfficeEmailAddress }}</td>
+                <td>{{ item.EmployeeTyp }}</td>
+                <td>{{ item.StartDate | date: 'dd-MM-yyyy' }}
+                  <input type="date" class="form-control textbox-text" [(ngModel)]="item.StartDate"
+                    id={{item.ProjectId}} /> 
+                </td>
+                <td>{{ item.EndDate | date: 'dd-MM-yyyy' }}
+                  <input type="date" class="form-control textbox-text" [(ngModel)]="item.EndDate"
+                    id={{item.ProjectId}} />
+                  <div *ngIf="item.StartDate  >= item.EndDate" class="invalid-feedback d-block">
+                    <div>
+                      End Date Should be Greater than Start Date
+                    </div>
+                  </div> 
+                  <!-- <div *ngIf="errorList.length>0 && showMessageForEmployee==item.EmployeeId" class="invalid-feedback d-block">
+                    <div>
+                      Please enter valid start and end date.
+                    </div>
+                  </div>  -->
+                </td>
+                <td>
+                  <button type="button" class="simple-button onlyonHover ml-2"
+                    (click)="removerow(item.EmployeeId)">Remove
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="main">
+        <h4 class="title text-normal font-waight-normal">Available Employee</h4>
+        <div class="search-holder d-flex py-3">
+          <div class="search-text-holder position-relative">
+            <input type="text" class="form-control" [(ngModel)]="searchText" placeholder="Search" />
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 d-flex justify-content-end"></div>
+        <div class="tab">
+          <div class="table-responsive">
+            <table id="excel" class="table table-hover" on-mouseleave="hoveredIndex = null">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th scope="col">EMPLOYEE ID</th>
+                  <th scope="col">EMPLOYEE NAME</th>
+                  <th scope="col">UTILIZED PERCENTAGE</th>
+                  <th scope="col">AVAILABLE PERCENTAGE</th>
+                  <th scope="col">Practice</th>
+                  <th scope="col">Designation</th>
+                  <th scope="col">OverallExperience</th>
+                  <th scope="col">START DATE</th>
+                  <th scope="col">END DATE</th>
+                  <!-- <th (click)="sorts('status')" scope="col"></th> -->
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr></tr>
+                <tr *ngFor="
+                    let employee of empdata
+                      | filter : searchText
+                      | paginate
+                        : {
+                            itemsPerPage: tableSize,
+                            currentPage: page,
+                            totalItems: count
+                          };
+                    let i = index
+                  " on-mouseover="hoveredIndex = i">
+                  <td>
+                    <input type="checkbox" [indeterminate]="" [checked]="isAllCheckBoxChecked()"
+                      (change)="addToSelectedElements(employee, $event)" />
+                  </td>
+                  <td>{{ employee.EmployeeId }}</td>
+                  <td>{{ employee.EmployeeName }}</td>
+                  <td>{{ employee.UtilizationPercentage }}</td>
+                  <td>{{ employee.AvailablePercentage }}</td>
+                  <td>{{ employee.Practice }}</td>
+                  <td>{{ employee.Designation }}</td>
+                  <td>{{ employee.TotalExperience }}</td>
+                  <td>
+                    <input type="date" [(ngModel)]="employee.StartDate" id={{employee.ProjectId}}
+                      class="form-control textbox-text" />
+                  </td>
+                  <td>
+                    <input type="date" [(ngModel)]="employee.EndDate" id={{employee.ProjectId}}
+                      class="form-control textbox-text" />
+                    <div *ngIf="employee.StartDate  >= employee.EndDate" class="invalid-feedback d-block">
+                      <div>
+                        End Date Should be Greater than Start Date
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <button type="button" (click)="individualAllocation(employee.EmployeeId)"
+                      class="simple-button onlyonHover ml-2" [disabled]="!selectedElements.length">
+                      Allocation
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div *ngIf="showMenu" (mouseleave)="closemenu()" class="list-group position-absolute">
+              <button type="button" class="list-group-item list-group-item-action" aria-current="true">
+                <i class="bi bi-file-earmark-spreadsheet pop"></i>Allocate
+                Employees
+              </button>
+            </div>
+          </div>
+          <div class="form-action mt-3 d-flex justify-content-end">
+            <button [disabled]="isButtonDisabled" type="button" class="btn simple-button ml-2" (click)="SubmitAllocation(allocatedEmployeesList)">
+              Submit Allocation
+            </button>
+            <button type="button" [routerLink]="['/app-project-allocation']" class="btn simple-button ml-2">Cancel</button>
+          </div>
+          <div class="pagination-holder mt-2 d-flex">
+            <div>showing {{ itemcount() }} out of results</div>
+            <div class="ms-auto">
+              <pagination-controls previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)">
+              </pagination-controls>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="alertmodal" tabindex="-1" role="dialog" aria-labelledby="alertmodalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="alertmodalTitle">Warning</h5>
+        </div>
+        <div class="modal-body">Allocation percentage exceed 100%</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="closemodal" data-bs-dismiss="modal">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

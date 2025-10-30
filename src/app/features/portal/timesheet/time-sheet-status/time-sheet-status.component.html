@@ -1,0 +1,123 @@
+<div class="container-fluid">
+  <app-header></app-header>
+  <div class="info-holder py-6 border-bottom-1px">
+    <h4 class="title text-normal font-waight-normal">Time-Sheet Status</h4>
+    <!-- row mb-4 -->
+    <div class="row mx-0 mb-2">
+      <div class="col-6">
+        <label class="form-label required" for="PracticeHead"> Timesheet Status</label>
+        <select class="form-control" (change)="TimeSheetStatusDropDown($event)" placeholder="Timesheet Status">
+          <option value="0">Submitted</option>
+          <option value="1">Rejected</option>
+          <option value="2">Approved By Manager</option> 
+          <option value="3">Approved By Client</option>
+        </select>
+        <!-- <select (change)="onSelectionChange($event)"> <option value="option1">Option 1</option> <option value="option2">Option 2</option> <option value="option3">Option 3</option> </select> -->
+      </div>
+      <!-- <div class="col-6">
+        <button type="button" class=" col-3 btn btn-warning pull-right " (click)="allocateProject(0)"> Approve  </button>
+        <button type="button" class=" col-3 btn btn-warning pull-right " (click)="allocateProject(0)"> Reject </button>
+      </div> -->
+    </div>
+  </div>
+
+  <div>
+    <div class="legend">
+      <span class="color-box submittedBG"></span>
+      <span class="label">Submitted</span>
+    </div>
+    <div class="legend">
+      <span class="color-box rejectedBG"></span>
+      <span class="label">Reject</span>
+    </div>
+    <div class="legend">
+      <span class="color-box  approvedbyMangerBG"></span>
+      <span class="label">Approved By Manager</span>
+    </div>
+    <div class="legend">
+      <span class="color-box  boxapprovedbyClientBG"></span>
+      <span class="label">Approved By Client</span>
+    </div>
+    <div class="col-md-6">
+      {{countb <= 9? 0 : '' }}{{countb}} Row Selected
+    </div>
+    <div class="row g-0">
+      <div class="col-12">
+        <div class="table-responsive wrapper position-relative">
+          <table class="table table-hover" on-mouseleave="hoveredIndex = null">
+            <thead>
+              <tr>
+                <th>
+                  <input type="checkbox" [checked]="isAllCheckBoxChecked()" (change)="checkAllCheckBox($event)" />
+                </th>
+                <th scope="col">TimesheetId</th>
+                <th scope="col">ProjectName</th>
+                <th scope="col">EmployeeName</th>
+                <th scope="col">WeekNo </th>
+                <th scope="col">FromDate</th>
+                <th scope="col">ToDate </th>
+                <th scope="col">SubmittedDate</th>
+                <th scope="col">StatusHistory</th>
+                <th scope="col">TotalAmount</th>
+                <th scope="col">HoursWorked</th>
+                <th scope="col">Hourlyrate </th>
+                <th scope="col">ApprovedByManager</th>
+                <th scope="col">ApprovedByClient</th>
+                <th scope="col">Rejected</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <tr *ngFor="let project of timesheetsData; let i = index" on-mouseover="hoveredIndex=i"
+                [ngClass]="getStatusClass(project)">
+                <td>
+                  <input type="checkbox" [checked]="isElementSelected(project)"
+                    (change)="addToSelectedElements(project, $event)" />
+                </td>
+                <td>{{ project.TimesheetId }}</td>
+                <td>{{ project.ProjectName }}</td>
+                <td>{{ project.EmployeeName }}</td>
+                <td>{{ project.WeekNo }}</td>
+                <td>{{ project.FromDate }}</td>
+                <td>{{ project.ToDate }}</td>
+                <td>{{ project.SubmittedDate }}</td>
+                <td>{{ project.StatusHistory }}</td>
+                <td>{{ project.TotalAmount }}</td>
+                <td>{{project.HoursWorked}}</td>
+                <td>{{ project.Hourlyrate }}</td>
+                <td>{{ project.ApprovedByManager }}</td>
+                <td>{{project.ApprovedByClient}}</td>
+                <td>{{project.Rejected}}</td>
+                <td>
+                 <!-- <button type="button" [routerLink]=""
+                    class="simple-button onlyonHover ml-2" (click)="getDetails(project, createTaskModal)" >Edit</button>
+                   <button type="button" class="simple-button onlyonHover ml-2"
+                    (click)="allocateProject(project.ProjectId)">Allocate Employee</button> -->
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-holder mt-2 d-flex">
+          <div>
+            Showing {{itemcount()}} Out Of {{totalRecords}} results
+          </div>
+          <div class="ms-auto">
+            <pagination-controls previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)">
+            </pagination-controls>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #createTaskModal>
+  <div class="modal-body">
+      <button type="button" class="close pull-right" (mousedown)="onClose()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+      </button>
+      <app-create-time-sheet [data]="parentData" (createTask)="addTask($event)"></app-create-time-sheet>
+  </div>
+</ng-template>
+
+<app-footer></app-footer>

@@ -1,0 +1,190 @@
+<app-header></app-header>
+<div class="container-fluid">
+    <div class="row justify-content-md-center clearfix ">
+        <div class="col-md-9">
+            <div class="card mt-3">
+                <div class="header">
+                    <div *ngIf="isAddMode">
+                        <h2>Add a New Project</h2>
+                        <p>Please fill below form to onboard a new project</p>
+                    </div>
+                    <div *ngIf="!isAddMode">
+                        <h2>Edit Project</h2>
+                        <p>Please fill below form to edit data of an existing project</p>
+                    </div>
+                </div>
+                <div class="card-body pt-0 form-group">
+                    <form [formGroup]="projectsForm">
+                        <div class="body">
+                            <form [formGroup]="projectsForm" (ngSubmit)="onSubmit()">
+                                <div class="row mb-4">
+                                    <div class="col-6">
+                                        <label class="form-label required">Account</label>
+                                        <select formControlName="AccountId" required class="form-control dropdown"
+                                            placeholder="Enter Account Name"
+                                            [(ngModel)]="selectedValue"
+                                            [ngClass]="{ 'is-invalid':  projectsForm.get('AccountId')?.touched  && projectsForm.get('AccountId')?.value === 0 || submitted &&  projectsForm.get('AccountId')?.errors || projectsForm.get('AccountId')?.value === 0 && submitted}">
+                                            <option value=0 disabled selected hidden>-Select Accounts-</option>
+                                            <option *ngFor="let accountDetail of accountDetails"
+                                                value={{accountDetail.AccountId}}>{{accountDetail.Name}}</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            <div
+                                                *ngIf=" projectsForm.get('AccountId')?.touched  && projectsForm.get('AccountId')?.value === 0 || submitted &&  projectsForm.get('AccountId')?.errors || projectsForm.get('AccountId')?.value === 0 && submitted ">
+                                                Account Name is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label required" for="ProjectName">Project Name</label>
+                                        <input type="text" formControlName="ProjectName" appDisallowSpaces class="form-control"  (keydown)="Space($event)"
+                                            maxlength="20" placeholder="Enter Project name"
+                                            [ngClass]="{ 'is-invalid': projectsForm.get('ProjectName')?.touched  && projectsForm.get('ProjectName')?.hasError('required') || submitted &&  projectsForm.get('ProjectName')?.errors ||  projectsForm.get('ProjectName')?.hasError('pattern')}" />
+                                        <div class="invalid-feedback">
+                                            <div
+                                                *ngIf="projectsForm.get('ProjectName')?.touched  && projectsForm.get('ProjectName')?.hasError('required') || submitted &&  projectsForm.get('ProjectName')?.errors">
+                                                Project Name is required</div>
+                                            <div *ngIf="projectsForm.get('ProjectName')?.hasError('pattern')">
+                                                Project Name must in characters.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-6">
+                                        <label class="form-label required" for="ProjectManagerId">Project
+                                            Manager</label>
+                                        <select (change)="onManagerChanged($event)" formControlName="ProjectManagerId"
+                                            required class="form-control dropdown" placeholder="Enter Account Name"
+                                            [ngClass]="{ 'is-invalid':  projectsForm.get('ProjectManagerId')?.touched  && projectsForm.get('ProjectManagerId')?.value === 0 || submitted && projectsForm.get('ProjectManagerId')?.value === 0}">
+                                            <option value="0" disabled selected hidden>-Select Project Manager-
+                                            </option>
+                                            <option *ngFor="let emp of employeeDetails" value={{emp.EmployeeId}}>
+                                                {{emp.FirstName}} {{emp.LastName}}</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            <div
+                                                *ngIf=" projectsForm.get('ProjectManagerId')?.touched  && projectsForm.get('ProjectManagerId')?.value === 0 || submitted && projectsForm.get('ProjectManagerId')?.value === 0">
+                                                Project Manager is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label required">Lead Practice</label>
+                                        <select formControlName="PracticeId" class="form-control"
+                                            placeholder="Enter practice Name"
+                                            [ngClass]="{ 'is-invalid': projectsForm.get('PracticeId')?.touched  && projectsForm.get('PracticeId')?.value === 0 || submitted &&  projectsForm.get('PracticeId')?.value === 0}">
+                                            <div class="invalid-feedback">
+                                            </div>
+                                            <option value=0 disabled selected hidden>-Select Lead Practice-</option>
+                                            <option *ngFor="let practiceDetail of practiceDetails"
+                                                value={{practiceDetail.PracticeId}}>{{practiceDetail.Name}}</option>
+                                        </select>
+                                        <div *ngIf="projectsForm.get('PracticeId')?.touched  && projectsForm.get('PracticeId')?.value === 0 || submitted &&  projectsForm.get('PracticeId')?.value === 0"
+                                            class="invalid-feedback">
+                                            <div>Practice is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-6">
+                                        <label class="form-label required">Start Date</label>
+                                        <input type="date" formControlName="StartDate" class="form-control"
+                                            placeholder="-Select Start Date-"
+                                            [ngClass]="{'is-invalid':submitted && projectsForm.get('StartDate')?.errors || projectsForm.get('StartDate')?.hasError('required') && projectsForm.get('StartDate')?.touched}">
+                                        <div class="invalid-feedback">
+                                            <div
+                                                *ngIf="projectsForm.get('StartDate')?.hasError('required') && projectsForm.get('StartDate')?.touched || submitted && projectsForm.get('StartDate')?.errors ">
+                                                Start Date is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label required" for="EndDate">End Date</label>
+                                        <input type="date" formControlName="EndDate" class="form-control"
+                                            placeholder="-Select End Date-"
+                                            [ngClass]="{ 'is-invalid': submitted && projectsForm.get('EndDate')?.errors || projectsForm.get('EndDate')?.hasError('required') && projectsForm.get('EndDate')?.touched}"
+                                            [ngStyle]="{'border': (isDateValidate === true || ((projectsForm.errors?.['dateError'] && projectsForm.get('EndDate')?.dirty) === true)) ? '1px solid red' : ''}">
+                                        <div class="invalid-feedback">
+                                            <div
+                                                *ngIf="projectsForm.get('EndDate')?.hasError('required') && projectsForm.get('EndDate')?.touched || submitted && projectsForm.get('EndDate')?.errors ">
+                                                End Date is required</div>
+                                        </div>
+                                        <div *ngIf="((projectsForm.errors?.['dateError'] && projectsForm.get('EndDate')?.touched) === true)"
+                                            class="invalid-feedback d-block">
+                                            <div>
+                                                End Date Should be Greater than Start Date
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-6">
+                                        <label class="form-label required">Project Costing Type</label>
+                                        <select formControlName="ProjectCostingTypeId"
+                                            class="form-control dropdownProCosting" placeholder="Select Project Status"
+                                            [ngClass]="{ 'is-invalid': projectsForm.get('ProjectCostingTypeId')?.touched  && projectsForm.get('ProjectCostingTypeId')?.value === 0 || submitted &&  projectsForm.get('ProjectCostingTypeId')?.value === 0}">
+                                            <option value=0 disabled selected hidden>-Select Project Costing Type -
+                                            </option>
+                                            <option *ngFor="let obje of costingDetails"
+                                                value={{obje.ProjectCostingTypeId}}>
+                                                {{obje.Name}}</option>
+                                        </select>
+
+                                        <div *ngIf="projectsForm.get('ProjectCostingTypeId')?.touched  && projectsForm.get('ProjectCostingTypeId')?.value === 0 || submitted && projectsForm.get('ProjectCostingTypeId')?.value === 0"
+                                            class="invalid-feedback">
+                                            <div>Project Costing Type is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label required">Project Status</label>
+                                        <select formControlName="ProjectStatusId" class="form-control dropdownProStatus"
+                                            placeholder="Select Project Status"
+                                            [ngClass]="{ 'is-invalid': projectsForm.get('ProjectStatusId')?.touched  && projectsForm.get('ProjectStatusId')?.value === 0 || submitted &&  projectsForm.get('ProjectStatusId')?.value === 0 || projectsForm.errors?.['currentDateError'] }">
+                                            <option value=0 disabled selected hidden>-Select Project Status-</option>
+                                            <option *ngFor="let obje of statusDetails" value={{obje.StatusId}}>
+                                                {{obje.Status}}</option>
+                                        </select>
+                                        <div *ngIf="projectsForm.get('ProjectStatusId')?.touched  && projectsForm.get('ProjectStatusId')?.value === 0 || submitted &&  projectsForm.get('ProjectStatusId')?.value === 0"
+                                            class="invalid-feedback">
+                                            <div>Project Status is required</div>
+                                        </div>
+                                        <div *ngIf="projectsForm.errors?.['currentDateError']"
+                                            class="invalid-feedback d-block">
+                                            <div>
+                                                You Can't Set Status as Active
+                                            </div>
+                                        </div>
+                                        <div *ngIf="projectsForm.errors?.['futureDateError']"
+                                            class="invalid-feedback d-block">
+                                            <div>
+                                                You Can't Set Status as Close or Completed
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <label class="form-label">Description</label>
+                                        <textarea maxlength="10000" class="form-control" formControlName="Description"
+                                            [ngClass]="{ 'is-invalid': submitted && projectsForm.get('Description')?.errors}"
+                                            rows="5" cols="30" placeholder="Enter Description"></textarea>
+                                        <div *ngIf="projectsForm.errors?.['DecriptionValidator']"
+                                            class="invalid-feedback d-block">
+                                            <div>
+                                                Description Must Not Exceed 200 Characters
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-action d-flex justify-content-end">
+                                    <button type="button" [routerLink]="['/list-projects']"
+                                        class="btn simple-button">Cancel</button>
+                                    <!-- <button (click)="onSubmit()" type="button"
+                                        class="btn btn-warning ml-2">Submit</button> -->
+                                        <button  type="submit" class="btn btn-warning ml-2">
+                                        <span *ngIf="isAddMode">Submit</span>
+                                        <span *ngIf="!isAddMode">Update</span>
+                                        </button>
+                                </div>
+                            </form>
+                        </div>
+                        <app-footer></app-footer>

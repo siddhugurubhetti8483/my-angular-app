@@ -1,0 +1,203 @@
+<!-- <div>
+    <h1>Timesheet</h1>
+
+    <form #timesheetForm="ngForm" (ngSubmit)="onSubmit()">
+      <input type="hidden" name="id" [(ngModel)]="selectedTimesheet.id">
+      <div>
+        <label for="date">Date:</label>
+        <input type="date" name="date" [(ngModel)]="selectedTimesheet.date" required>
+      </div>
+      <div>
+        <label for="hours">Hours:</label>
+        <input type="number" name="hours" [(ngModel)]="selectedTimesheet.hours" required>
+      </div>
+      <div>
+        <label for="description">Description:</label>
+        <textarea name="description" [(ngModel)]="selectedTimesheet.description" required></textarea>
+      </div>
+      <button type="submit">{{ selectedTimesheet.id ? 'Update' : 'Add' }}</button>
+      <button type="button" (click)="onCancel()">Cancel</button>
+    </form>
+
+    <ul>
+      <li *ngFor="let timesheet of timesheets">
+        <span>{{ timesheet.date | date }}</span>
+        <span>{{ timesheet.hours }} hours</span>
+        <span>{{ timesheet.description }}</span>
+        <!-- <button type="button" (click)="onEdit(timesheet)">Edit</button> -->
+        <!-- <button type="button" (click)="onDelete(timesheet.id)">Delete</button> -->
+      <!-- </li>
+    </ul>
+</div> --> -->
+
+<div class="container-fluid">
+  <app-header></app-header>
+  <div class="info-holder py-3 border-bottom-1px">
+    <h4 class="title text-normal font-waight-normal">Total Time Sheet</h4>
+    <div class="row mb-4">
+      <div class="col-md-6 d-flex">
+        <div class="box-layout ac-total">
+          <img src="assets/media/accountTotal.png" />
+          <div class="counter-box">
+            <div>Total Time Sheet</div>
+            <span>{{totalTimeSheet}}</span>
+          </div>
+        </div>
+        <div class="box-layout ac-active">
+          <img src="assets/media/thumb2.png" />
+          <div class="counter-box">
+            <div> Active</div>
+            <span>{{activeTimeSheet}}</span>
+          </div>
+        </div>
+        <div class="box-layout ac-inactive">
+          <img src="assets/media/DownThumb.1.png" />
+          <div class="counter-box">
+            <div> Inactive</div>
+            <span>{{inactiveTimeSheet}}</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-md-6 form-action d-flex justify-content-end">
+        <!-- <button class="btn btn1 btn-warning" type="button" routerLink='/app-employee-allocation-for-project'>Allocate
+          Employee</button> -->
+        <button routerLink='/add-edit-employee' class="btn btn1 btn-warning ml-2" type="button">Add New Timesheet
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="search-holder d-flex py-3">
+      <div class="search-text-holder position-relative">
+        <input type="text" class="form-control" [(ngModel)]="searchText" placeholder="Search">
+      </div>
+
+      <button type="button" class="simple-button">Apply Filter</button>
+      <i class="bi bi-box-arrow-up fs-lg import simple-button"></i>
+    </div>
+    <div class="row mx-0 mb-2">
+      <div class="col-md-6">
+        {{countb <= 9? 0 : '' }}{{countb}} Row Selected </div>
+          <div class="col-md-6 d-flex justify-content-end">
+            <!-- <button [disabled]="!selectedElements.length" type="button" routerLink="/allocate-project"
+              class="selectbtn"><i class="bi bi-file-earmark-spreadsheet selecticon"></i>Project Allocate</button> -->
+            <button [disabled]="!selectedElements.length" type="button" class="selectbtn" (click)="exportexcel()"><i
+                class="bi bi-download selecticon"></i>Export</button>
+            <button [disabled]="!selectedElements.length" type="button" class="selectbtn"><i
+                class="bi bi-envelope-fill selecticon"></i>Send
+              Email</button>
+            <button [disabled]="!selectedElements.length" type="button" class="selectbtn" data-toggle="modal"
+              data-target="#exampleModalCenter"><i class="bi bi-trash-fill selecticon"></i>Delete
+              Record</button>
+          </div>
+
+      </div>
+      <div class="tab">
+        <div class="table-responsive position-relative">
+          <table id="excel" class="table table-hover" on-mouseleave="hoveredIndex=null">
+            <thead>
+              <tr>
+                <th><input type="checkbox" [indeterminate]="" [checked]="isAllCheckBoxChecked()"
+                    (change)="checkAllCheckBox($event)"></th>
+
+                <th scope="col">EMPLOYEE CODE</th>
+                <th scope="col">FULL NAME</th>
+                <!-- <th scope="col">GENDER</th> -->
+                <th scope="col">EMPLOYEE TYPE</th>
+                <!-- <th scope="col">DOB</th> -->
+                <th scope="col">EMAIL id</th>
+                <!-- <th scope="col">CONTACT NUMBER</th> -->
+                <th scope="col">REVISED LOCATION</th>
+                <th scope="col">DESIGNATION</th>
+                <th scope="col">TOTAL EXPERIENCE</th>
+                <!-- <th scope="col">SKILL </th> -->
+                <th scope="col">L1 MANAGER</th>
+                <!-- <th scope="col">HIGHEST EDUCATION</th> -->
+                <th scope="col">CREATED BY</th>
+                <th scope="col">CREATED ON</th>
+                <th scope="col">MODIFIED BY</th>
+                <th scope="col">MODIFIED ON</th>
+                <th scope="col">STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <tr *ngFor="let timeSheet of timeSheetData | filter:searchText  | paginate
+                    : {
+                        itemsPerPage: tableSize,
+                        currentPage: page,
+                        totalItems: count
+                      }; let i = index" on-mouseover="hoveredIndex=i">
+                <td><input (change)="addToSelectedElements(timeSheet, timeSheetData[i].checked)" type="checkbox"
+                    [(ngModel)]="timeSheetData[i].checked"></td>
+                <td>{{timeSheet.EmployeeCode}}</td>
+                <td>{{timeSheet.FirstName}} {{timeSheet.MiddleName}} {{timeSheet.LastName}}</td>
+                <!-- <td>{{employee.Gender}}</td> -->
+                <td>{{timeSheet.EmployeeType}}</td>
+                <!-- <td>{{employee.DateofBirth | date: 'dd/MM/yyyy'}}</td> -->
+                <td>{{timeSheet.OfficeEmailAddress}}</td>
+                <!-- <td>{{employee.ContactNumber}}</td> -->
+                <td>{{timeSheet.RevisedLocation}}</td>
+                <td>{{timeSheet.Designation}}</td>
+                <td>{{timeSheet.TotalExperience}} Years</td>
+                <!-- <td>{{employee.Skill}}</td> -->
+                <td>{{timeSheet.L1ManagerName}}</td>
+                <!-- <td>{{employee.HighestEducation}}</td> -->
+                <td>{{timeSheet.CreatedBy}}</td>
+                <td>{{timeSheet.CreatedOn | date: 'dd-MM-yyyy'}}</td>
+                <td>{{timeSheet.ModifiedBy}}</td>
+                <td>{{timeSheet.ModifiedOn | date: 'dd-MM-yyyy'}}</td>
+                <td [ngStyle]="{'color': timeSheet.EmploymentStatus ? 'green' : 'red' }">
+                  {{isDelete(timeSheet.EmploymentStatus)}}
+                  <button *ngIf="i==hoveredIndex" type="button"
+                    [routerLink]="['/add-edit-employee', timeSheet.EmployeeId]"
+                    class="simple-button onlyonHover ml-2">Edit</button>
+                  <button *ngIf="i == hoveredIndex" type="button" [routerLink]=""
+                    class="simple-button onlyonHover ml-2">
+                    Allocate Employees
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="pagination-holder mt-2 d-flex">
+            <div>
+              Showing {{totalTimeSheet}} Out Of {{itemcount()}} results
+            </div>
+            <div class="ms-auto">
+              <pagination-controls previousLabel="Prev" nextLabel="Next" (pageChange)="onTableDataChange($event)">
+              </pagination-controls>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLongTitle">Delete</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            Are You Sure you want to delete this Item ?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <!-- onDeleteEmployee() -->
+            <button type="button" (click)="onDeleteEmployee()" class="btn btn-primary"
+              data-dismiss="modal">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <app-footer></app-footer>
+  </div>
+

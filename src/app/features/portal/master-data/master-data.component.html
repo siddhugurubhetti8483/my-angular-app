@@ -1,0 +1,40 @@
+<div class="container-fluid">
+  <app-header></app-header>
+    <div class="tab-holder ml-minus-15px">
+        <div class="row">
+            <div class="col-md-2 side-tabs" id="" role="tablist" aria-orientation="vertical">
+              <button (click)="currentTab('Practice')" class="nav-link active" id="Practice-tab" data-bs-toggle="pill" data-bs-target="#Practice" type="button" role="tab" aria-controls="Practice" aria-selected="true">Practice</button>
+              <button (click)="currentTab('SubPractice')" class="nav-link" id="SubPractice-tab" data-bs-toggle="pill" data-bs-target="#SubPractice" type="button" role="tab" aria-controls="SubPractice" aria-selected="false">Sub Practice</button>
+              <button (click)="currentTab('Skills')" class="nav-link" id="Skills-tab" data-bs-toggle="pill" data-bs-target="#Skills" type="button" role="tab" aria-controls="Skills" aria-selected="false">Skills</button>
+              <button (click)="currentTab('Locations')" class="nav-link" id="Locations-tab" data-bs-toggle="pill" data-bs-target="#Locations" type="button" role="tab" aria-controls="Locations" aria-selected="false">Employee Type</button>
+              <button (click)="currentTab('ProjectCostingType')" class="nav-link" id="Locations-tab" data-bs-toggle="pill" data-bs-target="#ProjectCostingType" type="button" role="tab" aria-controls="ProjectCostingType" aria-selected="false">Project Costing Type</button>
+              <button (click)="currentTab('ProjectStatus')" class="nav-link" id="Locations-tab" data-bs-toggle="pill" data-bs-target="#ProjectStatus" type="button" role="tab" aria-controls="ProjectStatus" aria-selected="false">Project Status</button>
+              <button (click)="currentTab('Country')" class="nav-link" id="Locations-tab" data-bs-toggle="pill" data-bs-target="#Country" type="button" role="tab" aria-controls="Country" aria-selected="false">Country</button>
+            </div>
+            <div class="col-md-10 tab-content" id="masterDataContent">
+              <div class="tab-pane fade show active" id="Practice" role="tabpanel" aria-labelledby="Practice-tab">
+                <app-practices *ngIf="currentSelectedTab === 'Practice'" [currentSelectedTab]="currentSelectedTab"></app-practices>
+              </div>
+              <div class="tab-pane fade" id="SubPractice" role="tabpanel" aria-labelledby="SubPractice-tab">
+                <app-sub-practices *ngIf="currentSelectedTab === 'SubPractice'" [currentSelectedTab]="currentSelectedTab"></app-sub-practices>
+              </div>
+              <div class="tab-pane fade"  id="Skills" role="tabpanel" aria-labelledby="Skills-tab">
+                <app-skill-sets *ngIf="currentSelectedTab === 'Skills'" [currentSelectedTab]="currentSelectedTab"></app-skill-sets>
+              </div>
+              <div class="tab-pane fade"  id="Locations" role="tabpanel" aria-labelledby="Locations-tab">
+                <app-EmployeeType *ngIf="currentSelectedTab === 'Locations'" [currentSelectedTab]="currentSelectedTab"></app-EmployeeType>
+              </div>
+              <div class="tab-pane fade" id="ProjectCostingType" role="tabpanel" aria-labelledby="ProjectCostingType-tab">
+                <app-project-costing-types *ngIf="currentSelectedTab === 'ProjectCostingType'" [currentSelectedTab]="currentSelectedTab"></app-project-costing-types>
+              </div>
+              <div class="tab-pane fade" id="ProjectStatus" role="tabpanel" aria-labelledby="ProjectStatus-tab">
+                <app-project-status *ngIf="currentSelectedTab === 'ProjectStatus'" [currentSelectedTab]="currentSelectedTab"></app-project-status>
+              </div>
+              <div class="tab-pane fade" id="Country" role="tabpanel" aria-labelledby="Country-tab">
+                <app-country *ngIf="currentSelectedTab === 'Country'" [currentSelectedTab]="currentSelectedTab"></app-country>
+              </div>
+            </div>
+          </div>
+    </div>
+    <app-footer></app-footer>
+</div>

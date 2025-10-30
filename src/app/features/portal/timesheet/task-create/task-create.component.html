@@ -1,0 +1,45 @@
+<div class="task-create">
+    <h2>Create New Task</h2>
+    <form (submit)="submitForm()">
+        <div>
+            <label>Project Name</label>
+            <select [(ngModel)]="projectName" required  >
+              <option *ngFor="let project of projects" [value]="project">{{ project }}</option>
+            </select>
+          </div>
+        <div>
+            <label>Task Name</label>
+            <input type="text" [(ngModel)]="taskName" placeholder="Task Name" required
+                >
+        </div>
+        <div>
+            <label>Sprint Number</label>
+            <input type="text" [(ngModel)]="sprint_number" placeholder="Sprint Number" required
+            >
+        </div>
+        <div>
+            <label>Date</label>
+            <input type="date" [(ngModel)]="date" placeholder="Date" required >
+        </div>
+
+        <div>
+            <label>Description</label>
+            <input type="text" [(ngModel)]="description" placeholder="Description" required
+                >
+        </div>
+        <div>
+            <label>Hours</label>
+            <input type="text" [(ngModel)]="hours" placeholder="Hours" required >
+        </div>
+
+        <div>
+            <label>Employment Status?</label>
+            <input type="checkbox" [(ngModel)]="employementStatus">
+        </div>
+        <!-- <div>
+            <label>Is Billable?</label>
+            <input type="checkbox" [(ngModel)]="isBillable">
+        </div> -->
+        <button type="submit">Create Task</button>
+    </form>
+</div>

@@ -1,0 +1,72 @@
+.hero-static {
+    min-height: 100vh;
+}
+
+.bg-body-extra-light {
+    background-color: #fff!important;
+}
+
+.bg-login-image {
+    background-image: linear-gradient(to right, #ffffff , rgba(233, 241, 240, 1), rgba(187, 213, 210, 1));
+    opacity: 0.8;
+}
+.btmRght {
+    position: absolute;
+    right: 35%;
+    bottom: 10px;
+}
+
+.heading-lg {
+    color: #f5823b;
+}
+
+.blue-button {
+    background: var(---046fa3-secondary-color) 0% 0% no-repeat padding-box;
+    background: rgba(5, 138, 204, 1) 0% 0% no-repeat padding-box;
+    border-radius: 4px;
+    opacity: 1;
+    color: white;
+    padding: 5px 10px;
+}
+
+.btn-orange {
+    color: #fff;
+    background-color: #F5823B;
+    border-color: #ee8241;
+}
+
+.btn-orange:hover {
+    color: #fff;
+    background-color: #eb955f;
+    border-color: #ee8241;
+}
+
+.form-floating > label {
+    color: #A7A8AA !important;
+}
+
+.form-control {
+    color: #75787b !important;
+}
+
+.input-group-text {
+    color: #75787b !important;
+}
+
+.navbar-brand {
+    display: inline-block;
+    padding-top: .3125rem;
+    padding-bottom: .3125rem;
+    margin-right: 1rem;
+    font-size: 1.25rem;
+    line-height: inherit;
+    white-space: nowrap;
+}
+
+.content-header .navbar-brand img {
+    width: 85px;
+    vertical-align: top;
+    margin-top: 2px;
+}
+
+
